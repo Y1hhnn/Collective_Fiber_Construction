@@ -1,0 +1,14 @@
+{
+  "reference": "84da508",
+  "seeds_inclusive": {
+    "calibration": [250000, 250095],
+    "geometry": [251000, 251499],
+    "motion": [252000, 252029],
+    "planar": [253000, 253019]
+  },
+  "geometry": "Mobile cylinder vs two-meridian sphere. A/B, C/D/E/F. Same tapeseeds. B-A and F-C within geometry. Report paired changes across geometries and per target. Exploratory supplementary estimates, no A4 retuning.",
+  "sphere": "12 quarter turns. Angular uniform profile pooled across A/B on 96 development seeds. Preserve empirical polar marginals. Modulate the inner fraction identically to cylinder, at most 0.10, clipped to common empirical directional range per band.",
+  "motion": "A/B and C/D/E/F, three targets, both platforms. Pair with point reference on same 30 seeds. Preserve final positions, retry after 0.10 s, abort on permanent blockage or 900 s. Report all failures and quality on common completions.",
+  "planar": "Four mobile robots, 12 passes, full-history pressure rule on bounded chart. Paired sidestep off/on, 20 seeds. 900 s timeout. No remote submission.",
+  "statistics": "Complete seed as unit. Pointwise two-sided 95% paired t intervals, descriptive only. No substitutions or comparison of absolute TV across geometries."
+}

@@ -389,7 +389,7 @@ class Loom:
             elif self.parking[i] and math.dist(pos[i][:2],self.goal[i])<=EPS:
                 self.parking[i]=False
                 self.parked[i]=True
-        if len(self.events)==384:
+        if len(self.events)==self.cfg.count:
             self.stopped='complete'
             return u
         # Rotate priority when more than one vehicle requests at the same tick.
@@ -403,9 +403,9 @@ class Loom:
                         self.dodge[i]=3
                         self.detours.append((t,i,3,*goal))
                 continue
-            if self.park and len(self.paths[i])==97 and not self.parking[i] and not self.parked[i] and t>=self.ready[i]:
+            if self.park and len(self.paths[i])==self.cfg.passes*H+1 and not self.parking[i] and not self.parked[i] and t>=self.ready[i]:
                 self.leave(i,t,pos)
-            if not self.moves[i] and t>=self.ready[i] and len(self.paths[i])<=96:
+            if not self.moves[i] and t>=self.ready[i] and len(self.paths[i])<=self.cfg.passes*H:
                 self.propose(i,t,pos)
         self.try_yield(t,pos)
         if any(self.moves) or any(self.parking) or any(q in (1,3) for q in self.dodge):
@@ -524,4 +524,5 @@ def experiment(seed,kind,mode='M',allow_yield=True,show=True,save=True,debug=Tru
 SEED=120175
 KIND='free'
 
-experiment(SEED,KIND,mode="M",allow_yield=True,show=True,save=True,debug=True)
+if __name__=="__main__":
+    experiment(SEED,KIND,mode="M",allow_yield=True,show=True,save=True,debug=True)

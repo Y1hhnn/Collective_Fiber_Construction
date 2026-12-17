@@ -4,7 +4,7 @@ MAE 6870 · Engineering Collective Intelligence · Yihan Zhao
 
 四台机器人在圆柱模具上各铺设一根连续纤维。每台往返铺设 12 趟，每趟 24 步，共 1,152 段。移除模具后，两端固定环和交叉处的夹扣共同约束纤维。研究关注两个问题。机器人能否借助同伴留下的材料协调建造？在选路或接合前预测局部动作的后果，能否进一步改善脱模后的三维材料分布？
 
-[研究设计](surface_study/Project-Design.md) · [A4 主实验](surface_study/A4-Main-Experiments.md) · [绘图 Notebook](Figures.ipynb) · [A3 反事实预测](surface_study/A3-Counterfactual-Prediction.md) · [A2 材料反馈与接合](surface_study/A2-Material-Stigmergy.md) · [A1 验证报告](surface_study/A1-Baseline-Validation.md) · [实验索引](surface_study/README.md) · [执行示例](examples/README.md)
+[研究设计](surface_study/Project-Design.md) · [A5 几何与执行验证](surface_study/A5-Geometry-Validation.md) · [A4 主实验](surface_study/A4-Main-Experiments.md) · [绘图 Notebook](Figures.ipynb) · [A3 反事实预测](surface_study/A3-Counterfactual-Prediction.md) · [A2 材料反馈与接合](surface_study/A2-Material-Stigmergy.md) · [A1 验证报告](surface_study/A1-Baseline-Validation.md) · [实验索引](surface_study/README.md) · [执行示例](examples/README.md)
 
 ## A4 主实验 · 500 个独立测试种子
 
@@ -15,6 +15,16 @@ MAE 6870 · Engineering Collective Intelligence · Yihan Zhao
 与反应式选路和接合相比，同时启用 PR 与 PJ 使 Fixed 的 TV 降低 5.41 个百分点。Mobile 上，PR 使目标交换代价升高 0.44 个百分点，平均 TV 的变化区间包含零。PJ 使 TV 降低 0.75 个百分点，同时使交换代价下降 1.23 个百分点。图中前三幅越低越好，第四幅越高越好。
 
 [主实验报告](surface_study/A4-Main-Experiments.md) · [运行前方案](surface_study/a4/protocol.json) · [配对检验与 Holm 校正](surface_study/data/a4/tests.csv) · [目标与等夹扣数对照](surface_study/data/a4/A4-Targets.png)
+
+## A5 几何与执行验证
+
+在 500 个独立配对种子上，读取同伴早期材料使 Mobile 的平均 TV 在圆柱和双经圈球面上分别降低 3.79 和约 0.635 个百分点。球面适配了坐标与目标轮廓，预测模型权重保持冻结。
+
+![双经圈球面脱模、四臂运动与平面差速轨迹](surface_study/data/a5/A5-Geometry.png)
+
+三维执行仿真中，Fixed 完成 231/240 次，Mobile 完成 228/240 次。Robotarium 本地仿真从指定姿态出发时，侧移让行使完工数从 1/20 增至 20/20。计入模拟器的随机驶入过程后，从 0/20 增至 16/20。没有提交实机任务。
+
+[A5 报告与复现命令](surface_study/A5-Geometry-Validation.md) · [跨几何及执行效应图](surface_study/data/a5/A5-Validation.png) · [轨迹审计](surface_study/data/a5/audit.json)
 
 ## 反事实预测开发集 · A3
 
@@ -56,6 +66,14 @@ python3 -m surface_study.a3 replay 230250 fixed
 python3 -m surface_study.a1 replay 202000 fixed C --out rerun/fixed-C.json
 ```
 
+### A5 补充验证
+
+球面实验可以直接在主环境运行。完整的 COMPAS FAB、PyBullet 和 Robotarium 本地步骤见 [A5 报告](surface_study/A5-Geometry-Validation.md)。
+
+```sh
+python3 -m surface_study.a5.run geometry rerun/a5 --workers 6
+```
+
 ### A4 正式实验
 
 从仓库中的冻结输入即可重跑。首次运行使用新的输出目录。已有逐种子记录时可直接使用 `check` 复核。单种子回放无需先跑整批实验。
@@ -69,7 +87,7 @@ python3 -m surface_study.a4 check rerun/a4
 
 ### 图表与 A3
 
-在 Jupyter 中打开 [Figures.ipynb](Figures.ipynb) 并运行全部单元格即可重绘五张图，使用 Matplotlib 默认样式。仓库内的汇总表已足够。也可从仓库根目录运行同一 Notebook，刷新 PNG 和内嵌预览。
+在 Jupyter 中打开 [Figures.ipynb](Figures.ipynb) 并运行全部单元格即可重绘七张图，使用 Matplotlib 默认样式。仓库内的代码、汇总表与场景数据已足够。也可从仓库根目录运行同一 Notebook，刷新 PNG 和内嵌预览。
 
 ```sh
 python3 -m surface_study.figures --save-notebook

@@ -1,0 +1,57 @@
+{
+  "seed": 252000,
+  "step_s": 0.1,
+  "poses": 4224,
+  "max_tip_m": 7.663849679096073e-05,
+  "min_body_m": 0.007218130743795159,
+  "gap_m": 0.003,
+  "paths": [
+    {
+      "route": "A_blind",
+      "frames": 3022,
+      "min_pair_m": 0.014246616072952157
+    },
+    {
+      "route": "B_blind",
+      "frames": 3022,
+      "min_pair_m": 0.014830046906381013
+    },
+    {
+      "route": "C_angle_uniform",
+      "frames": 3022,
+      "min_pair_m": 0.014830046906381013
+    },
+    {
+      "route": "D_angle_uniform",
+      "frames": 3022,
+      "min_pair_m": 0.014790016317928279
+    },
+    {
+      "route": "C_diagonal",
+      "frames": 3022,
+      "min_pair_m": 0.017800297782735917
+    },
+    {
+      "route": "D_diagonal",
+      "frames": 3022,
+      "min_pair_m": 0.01608865114264648
+    },
+    {
+      "route": "C_checkerboard",
+      "frames": 3022,
+      "min_pair_m": 0.01364033010651094
+    },
+    {
+      "route": "D_checkerboard",
+      "frames": 3022,
+      "min_pair_m": 0.01729740972601873
+    }
+  ],
+  "valid": 416,
+  "excluded": 35,
+  "compas_fab": "0.27.0",
+  "urdf": "722ae56052e103f43ed86810825722fb9cc6e60eb286b05e8962764249df7dcc",
+  "knots": 2009,
+  "substeps": 8,
+  "max_mid_error_m": 0.00010215844321126847
+}

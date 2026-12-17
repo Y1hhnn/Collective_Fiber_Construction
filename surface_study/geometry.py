@@ -27,7 +27,7 @@ def panel(span,fam):
     return sheet(span) if fam=='closed' else 0
 
 def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, audit=None,
-         observation_log=None, flip_at=None, choose=None):
+         observation_log=None, flip_at=None, choose=None, chart=None, motion=None):
     """Specialization of open_surface.build for wrapping and a second chart.
     The same reservation, local pressure, noise and clock are used throughout.
     On the cylinder 'fixed' filters actions by distance from the initial base.
@@ -39,6 +39,10 @@ def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, a
     Study II may replace a tied-load, unforced choice using only local observations.
     """
     assert mode in ('M','Base','MaskOld') and fam in ('open','closed','periodic','meridians')
+    if chart is not None and (fam!='meridians' or mode!='M' or choose is not None):
+        raise ValueError('Only the meridian chart uses the geometry adapter')
+    if motion is not None and fam!='periodic':
+        raise ValueError('Motion checks are for the cylindrical workcell')
     periodic = fam=='periodic'
     if platform not in PLATFORMS or (not periodic and (platform=='fixed' or bonus is not None)):
         raise ValueError('Only the periodic cylinder supports platform and routing controls')
@@ -63,6 +67,8 @@ def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, a
     points = [[((homes[0]+(W//B)*i)%w, 0)] for i in range(B)] if periodic else [
         [(6,0)],[(17,H)],[(0,17)],[(H,6)]]
     if fam=='meridians': points=[[(x,0)] for x in (6,17,17,6)]
+    if motion is not None:
+        motion.start([path[0][0] for path in points])
     times = [[t] for t in starts[:B]]
     placed, loads, contacts = defaultdict(list), Counter(), []
     queue=[]
@@ -74,6 +80,8 @@ def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, a
         span=B*p+i
         page=panel(span,fam)
         if not dec:
+            if motion is not None:
+                motion.arrive(i,t)
             end,key,slope=info
             points[i].append(end)
             times[i].append(t)
@@ -116,6 +124,8 @@ def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, a
         def rank(s, traces=seen):
             pressure=sum((SENSE+1-abs(x+.5*s-q))/(SENSE+1) for q in traces)
             target_term = bonus(points[i][p*H][0],x,band,s) if bonus is not None else 0.
+            if chart is not None:
+                target_term = chart.bonus(page,points[i][p*H][0],x,s)
             val=0 if forced else round(-pressure+INERTIA*(s==pref)+target_term,9)
             return (-loads[cell(min(x,x+s)),s*fwd],val,s==pref)
         s=max(directions,key=rank)
@@ -126,6 +136,15 @@ def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, a
                          tuple(seen),s)
                 if s not in directions:
                     raise ValueError('Infeasible routing action')
+        if (chart is not None and len(directions)==2 and not forced
+                and loads[cell(x-1),-1]==loads[cell(x),1]):
+            s=chart.route(page,p,r,x,points[i][p*H][0],points[i][0][0],pref,seen,s)
+        if motion is not None:
+            choice = motion.admit(i,t,x,points[i][-1][1],fwd,dt,s,directions)
+            if choice is None:
+                heappush(queue,(t+motion.retry,1,i,k,None))
+                continue
+            s,dt = choice
         if probe:
             other_choice = max(directions, key=lambda d: rank(d, alternative))
             free = len(directions)==2 and not forced and rank(-1)[0]==rank(1)[0]

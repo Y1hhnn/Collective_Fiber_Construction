@@ -11,8 +11,17 @@
 | A2 · 材料反馈与接合 | 趟数、无接合重放、等夹扣密度和单步观测干预 | [Study I 开发实验](A2-Material-Stigmergy.md) |
 | A3 · 反事实预测 | 选路与接合的单步对照、模型冻结和全程验证 | [Study II 开发实验](A3-Counterfactual-Prediction.md) |
 | A4 · 主实验 | 正式测试集上的两项研究、平台与图案交互、等夹扣数对照 | [主实验报告](A4-Main-Experiments.md) |
+| A5 · 补充验证 | 双经圈球面迁移、四臂运动、曲面避让与 Robotarium 本地复验 | [A5 报告](A5-Geometry-Validation.md) |
 
 A0 是探索性试验，部分表格保留历史诊断指标。当前评价以 A1 的 Density TV Error 和 Target Swap Penalty 为准。A4 的 500 个测试种子与前面各阶段互不重叠。
+
+## A5 结果
+
+[方案](a5/protocol.json) · [球面目标](a5/sphere.json) · [轨迹审计](data/a5/audit.json) · [几何示例](data/a5/A5-Geometry.png) · [验证图](data/a5/A5-Validation.png)
+
+- 几何　[均值](data/a5/geometry_means.csv) · [效应差](data/a5/geometry_effects.csv) · [用料](data/a5/material.csv)
+- 运动　[完工与等待](data/a5/completion.csv) · [均值](data/a5/motion_means.csv) · [配对差](data/a5/motion_effects.csv) · [网格复核](data/a5/mesh.json)
+- Robotarium　[指定起点](data/a5/planar_summary.csv) · [随机驶入](data/a5/approach_summary.csv)
 
 ## A4 结果
 

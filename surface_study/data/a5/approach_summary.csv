@@ -1,0 +1,3 @@
+yielding,attempts,initial_timeout,complete,blocked,timeout,mean_steps,complete_seconds,min_sep_m,max_endpoint_m,detours,bounds,collisions,actuators
+0,20,1,0,19,0,572.1,,0.221784694,0.008999102713,0,0,0,0
+1,20,1,16,1,2,1042.9,279.7575,0.2196443327,0.008999788936,16.55,0,0,0

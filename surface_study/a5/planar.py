@@ -82,7 +82,7 @@ def trial(seed,allow,show=False,dest=None,approach=False):
     loom = Sheet(seed,allow)
     try:
         r = TimedRobotarium(number_of_robots=B,initial_conditions=start_poses(),
-                            skip_initialization=not approach,show_figure=show,sim_in_real_time=False)
+                            skip_initialization=not approach,show_figure=show,sim_in_real_time=show)
     except TimeoutError:
         return dict(seed=seed,yielding=int(allow),status='initial_timeout',steps=0,seconds=0.,
                     wait_requests=0,detours=0,min_sep_m=None,max_endpoint_m=None,
@@ -128,7 +128,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('dest',type=Path)
     ap.add_argument('--workers',type=int,default=4)
-    ap.add_argument('--show',type=int,help='Run one interactive seed with sidestepping')
+    ap.add_argument('--show',type=int,help='Show one seed with sidestepping in real time')
     ap.add_argument('--approach',action='store_true',help='Also simulate approach to start waypoints')
     a = ap.parse_args()
     a.dest.mkdir(parents=True,exist_ok=True)

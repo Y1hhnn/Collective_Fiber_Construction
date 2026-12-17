@@ -27,7 +27,7 @@ def panel(span,fam):
     return sheet(span) if fam=='closed' else 0
 
 def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, audit=None,
-         observation_log=None, flip_at=None):
+         observation_log=None, flip_at=None, choose=None):
     """Specialization of open_surface.build for wrapping and a second chart.
     The same reservation, local pressure, noise and clock are used throughout.
     On the cylinder 'fixed' filters actions by distance from the initial base.
@@ -36,11 +36,14 @@ def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, a
     In Study I, observation_log compares both masks before committing a move.
     flip_at=(agent, pass, step) changes the mask at that decision only (zero based).
     Neither option changes the draw order, contact detection or action availability.
+    Study II may replace a tied-load, unforced choice using only local observations.
     """
     assert mode in ('M','Base','MaskOld') and fam in ('open','closed','periodic','meridians')
     periodic = fam=='periodic'
     if platform not in PLATFORMS or (not periodic and (platform=='fixed' or bonus is not None)):
         raise ValueError('Only the periodic cylinder supports platform and routing controls')
+    if choose is not None and (not periodic or mode != 'M' or flip_at is not None or observation_log is not None):
+        raise ValueError('Predictive routing requires M on the cylinder')
     probe = observation_log is not None
     if probe or flip_at is not None:
         if not periodic or mode == 'Base' or bonus is not None:
@@ -116,6 +119,13 @@ def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, a
             val=0 if forced else round(-pressure+INERTIA*(s==pref)+target_term,9)
             return (-loads[cell(min(x,x+s)),s*fwd],val,s==pref)
         s=max(directions,key=rank)
+        if choose is not None and len(directions)==2 and not forced:
+            # Slot reservations take precedence over either prediction or pressure.
+            if loads[cell(x-1),-fwd] == loads[cell(x),fwd]:
+                s=choose(i,p,r,x,band,points[i][p*H][0],points[i][0][0],pref,
+                         tuple(seen),s)
+                if s not in directions:
+                    raise ValueError('Infeasible routing action')
         if probe:
             other_choice = max(directions, key=lambda d: rank(d, alternative))
             free = len(directions)==2 and not forced and rank(-1)[0]==rank(1)[0]

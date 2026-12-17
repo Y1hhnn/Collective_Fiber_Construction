@@ -2,11 +2,19 @@
 
 MAE 6870 · Engineering Collective Intelligence · Yihan Zhao
 
-四台机器人在圆柱模具上各铺设一根连续纤维。每台往返铺设 12 趟，每趟 24 步，共 1,152 段。移除模具后，两端固定环和交叉处的夹扣共同约束纤维。研究关注一个问题 **机器人读取同伴先前铺设的材料，能否改善脱模后的三维材料分布？**
+四台机器人在圆柱模具上各铺设一根连续纤维。每台往返铺设 12 趟，每趟 24 步，共 1,152 段。移除模具后，两端固定环和交叉处的夹扣共同约束纤维。研究关注两个问题。机器人能否借助同伴留下的材料协调建造？在选路或接合前预测局部动作的后果，能否进一步改善脱模后的三维材料分布？
 
-[研究设计](surface_study/Project-Design.md) · [A2 材料反馈与接合](surface_study/A2-Material-Stigmergy.md) · [A1 验证报告](surface_study/A1-Baseline-Validation.md) · [实验索引](surface_study/README.md) · [执行示例](examples/README.md)
+[研究设计](surface_study/Project-Design.md) · [绘图 Notebook](Figures.ipynb) · [A3 反事实预测](surface_study/A3-Counterfactual-Prediction.md) · [A2 材料反馈与接合](surface_study/A2-Material-Stigmergy.md) · [A1 验证报告](surface_study/A1-Baseline-Validation.md) · [实验索引](surface_study/README.md) · [执行示例](examples/README.md)
 
-## 当前结果 · A2
+## 当前结果 · A3
+
+在 250 个留出开发种子上，预测接合（PJ）使固定平台的平均密度误差降低 4.00 个百分点，移动平台降低 0.54 个百分点。移动平台的目标交换代价同时下降 1.21 个百分点，说明成品对指定图案的匹配优势减弱。预测选路（PR）使固定平台的平均密度误差降低 1.25 个百分点，移动平台未观察到明确改善。
+
+![单步干预与全程预测的配对结果](surface_study/data/a3/A3-Prediction.png)
+
+前两幅图越低越好，第三幅图越高越好。A3 使用独立的训练、参数选择和留出验证种子。正式检验留待 A4。详见 [A3 报告](surface_study/A3-Counterfactual-Prediction.md)。
+
+## 材料反馈与接合 · A2
 
 **读取同伴早期铺设的纤维，对两种平台的影响相反。** 12 趟、交叉处按 30% 概率接合时，移动平台的平均密度误差从 21.88% 降至 18.03%，固定平台从 26.62% 上升到 29.40%。在移动平台上移除夹扣后，读取旧材料使误差上升 3.82 个百分点。
 
@@ -23,7 +31,7 @@ A2 使用 500 个开发种子做配对比较。图中负值表示读取旧材料
 | Density TV Error ↓ | 在 32 个等体积单元上比较脱模后的材料份额和目标份额，取绝对差之和的一半 |
 | Target Swap Penalty ↑ | 将同一种子下的对角图案和棋盘图案目标互换，计算平均误差增量 |
 
-A1 验证了仿真与反应式基线。A2 让机器人在施工时仅依据局部状态行动，同一件成品按三张目标图离线评分，因此交换代价恒为零。A3 将研究预测选路和预测接合。点机器人仿真没有加入实体碰撞、逆运动学或夹扣耗时。
+A1 验证了仿真与反应式基线。A2 让机器人在施工时仅依据局部状态行动，同一件成品按三张目标图离线评分，因此交换代价恒为零。A3 加入局部设计需求，比较预测选路和预测接合。点机器人仿真没有加入实体碰撞、逆运动学或夹扣耗时。
 
 ## 复现
 
@@ -34,8 +42,27 @@ python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s surface_study -t .
+python3 -m surface_study.a3 replay 230250 fixed
 python3 -m surface_study.a1 replay 202000 fixed C --out rerun/fixed-C.json
 ```
+
+### 图表与 A3
+
+在 Jupyter 中打开 [Figures.ipynb](Figures.ipynb) 并运行全部单元格即可重绘三张图，使用 Matplotlib 默认样式。仓库内的汇总表已足够。也可从仓库根目录运行同一 Notebook，刷新 PNG 和内嵌预览。
+
+```sh
+python3 -m surface_study.figures --save-notebook
+```
+
+完整重跑 A3 时，逐种子数据写入本地 `rerun/a3`。上面的单种子回放直接读取[已冻结的模型](surface_study/data/a3/models.json)。
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -m surface_study.a3 run rerun/a3 --workers 5
+python3 -m surface_study.a3 check rerun/a3
+```
+
+### A2 与 A1
 
 在仓库根目录运行 A2。对照数据见[均值](surface_study/data/a2/means.csv)、[配对差值](surface_study/data/a2/contrasts.csv)及[分期干预](surface_study/data/a2/temporal.csv)。
 

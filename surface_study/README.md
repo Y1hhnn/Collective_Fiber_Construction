@@ -1,6 +1,6 @@
 # 实验索引
 
-[研究路线](Project-Design.md) · [快速复现](../README.md) · [代码与数据](../CODEBASE.md)
+[研究路线](Project-Design.md) · [快速复现](../README.md) · [代码与数据](../CODEBASE.md) · [绘图 Notebook](../Figures.ipynb)
 
 | 研究阶段 | 可复核内容 | 记录 |
 | --- | --- | --- |
@@ -9,8 +9,13 @@
 | A0 · 材料累积 | 独立测试每台 4 至 20 趟，比较读取和遮蔽旧材料 | [趟数扩展](Pass-Extension.md) |
 | A1 · 双平台验证 | 统一固定臂和移动平台的动作、观测、目标与统计单位 | [基线报告](A1-Baseline-Validation.md) |
 | A2 · 材料反馈与接合 | 趟数、无接合重放、等夹扣密度和单步观测干预 | [Study I 开发实验](A2-Material-Stigmergy.md) |
+| A3 · 反事实预测 | 选路与接合的单步对照、模型冻结和全程验证 | [Study II 开发实验](A3-Counterfactual-Prediction.md) |
 
-A0 是探索性试验，部分表格保留历史诊断指标。当前评价以 A1 的 Density TV Error 和 Target Swap Penalty 为准。预测模型训练和正式对照留待后续阶段。
+A0 是探索性试验，部分表格保留历史诊断指标。当前评价以 A1 的 Density TV Error 和 Target Swap Penalty 为准。A3 已冻结预测模型，正式对照留待 A4。
+
+## A3 结果
+
+[配置](data/a3/protocol.json) · [模型](data/a3/models.json) · [动作诊断](data/a3/diagnostics.csv) · [均值](data/a3/means.csv) · [配对差](data/a3/contrasts.csv) · [审计](data/a3/audit.json) · [主图](data/a3/A3-Prediction.png)
 
 ## A2 结果
 

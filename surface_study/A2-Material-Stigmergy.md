@@ -73,7 +73,7 @@
 
 ## 复现与复核
 
-在仓库根目录安装 [Python 依赖](../requirements.txt) 后运行。只画图时可直接读取随仓库保存的汇总表。
+在仓库根目录安装 [Python 依赖](../requirements.txt) 后运行。只画图时可直接用 [Figures.ipynb](../Figures.ipynb) 读取随仓库保存的汇总表。
 
 ```sh
 export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1

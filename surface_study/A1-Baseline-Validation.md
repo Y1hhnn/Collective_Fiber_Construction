@@ -83,7 +83,7 @@ $$
 - 96 个开发种子为 201000–201095，验证使用 202000–202499。已在[冻结配置](a1/protocol.json)记录目标文件 SHA-256、选参准则、规则与后续预留种子。A1 没有使用为 A2 至 A4 预留的种子。[A2 开发实验](A2-Material-Stigmergy.md)随后独立运行。
 - 两次从头运行得到完全相同的七份 CSV、审计记录和全部存档数组。当前仓库保留 9 项 A1 测试和 13 项密度及曲面相关测试。
 
-在仓库根目录运行。依赖为 Python 3.9+、NumPy、SciPy、pandas。绘图另需 Matplotlib，完整测试需要支持 C++14 的 `c++` 编译器。下列命令使用临时目录，保留随附结果。
+在仓库根目录运行。依赖为 Python 3.9+、NumPy、SciPy、pandas。绘图使用 [Figures.ipynb](../Figures.ipynb) 和[仓库依赖](../requirements.txt)，完整测试需要支持 C++14 的 `c++` 编译器。下列命令使用临时目录，保留随附结果。
 
 ```sh
 export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -95,7 +95,7 @@ python3 -m surface_study.a1 replay 202000 fixed C --passes 12 --out "$d/fixed-C.
 python3 -m unittest surface_study.test_a1 surface_study.test_density surface_study.test_joining_validation surface_study.test_study
 ```
 
-`run` 在输出目录生成逐种子结果 `scores.csv`、施工诊断 `diagnostics.csv` 和轨迹与体素存档 `runs.npz`。`check` 和 `figure` 均需要该目录下的原始结果。
+`run` 在输出目录生成逐种子结果 `scores.csv`、施工诊断 `diagnostics.csv` 和轨迹与体素存档 `runs.npz`。`check` 需要完整运行目录，绘图仅读取 `contrasts.csv` 与 `support.csv`。
 
 回放 JSON 包括各步时间、可见材料、候选方向、排序与动作，以及交叉、夹扣和归一化材料份额。完整存档中 shares 按种子、平台及条件索引，每行维度为 3 × 2 × 4 × 4。uv 按平台与种子配对，维度为 5 条路径 × 48 跨 × 25 节点 × 2 坐标。可按 route_names、route_seeds、route_platforms 关联。所有位置从 0 开始编号。
 

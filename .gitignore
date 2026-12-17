@@ -69,3 +69,15 @@ results/
 !/surface_study/data/a2/contrasts.csv
 !/surface_study/data/a2/means.csv
 !/surface_study/data/a2/temporal.csv
+!/surface_study/data/a3/
+/surface_study/data/a3/*
+!/surface_study/data/a3/A3-Prediction.png
+!/surface_study/data/a3/models.json
+!/surface_study/data/a3/protocol.json
+!/surface_study/data/a3/audit.json
+!/surface_study/data/a3/thresholds.csv
+!/surface_study/data/a3/ridge.csv
+!/surface_study/data/a3/diagnostics.csv
+!/surface_study/data/a3/action_means.csv
+!/surface_study/data/a3/means.csv
+!/surface_study/data/a3/contrasts.csv

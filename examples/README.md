@@ -25,3 +25,20 @@ python3 -m ur5.atlas --out rerun/ur5
 ```sh
 python3 examples/robotarium/Fiber7_planar_free.py
 ```
+
+## A5 Robotarium 实机提交准备
+
+[运行与回传说明](robotarium/field/START_HERE.md)涵盖四机短测、两对等待与让行试验、HW3 格式的传感器日志和离线分析。实机版增加边界避障，纵向间距为 60 mm。请用同版脚本重跑本地参照。原 A5 仍使用 65 mm。
+
+从仓库根目录执行下列命令即可生成五个独立的 Python 文件。生成器从 A5 抽取选路和差速控制代码。只将单次实验的脚本提交给平台。下列命令只做本地验证，并在 `rerun/Robotarium_A5.zip` 生成提交包。已有实验记录时，请给模拟数据选择新目录。
+
+```bash
+RPS="$PWD/../robotarium_python_simulator"
+F=examples/robotarium/field
+python3 "$F/build.py" rerun/robotarium/submit
+PYTHONPATH="$RPS" "$RPS/.venv-rps/bin/python" "$F/test_field.py"
+PYTHONPATH="$RPS" "$RPS/.venv-rps/bin/python" "$F/simulate.py" rerun/robotarium/submit/*.py --out rerun/robotarium/simulation
+python3 "$F/package.py"
+```
+
+[分析 Notebook](robotarium/field/Robotarium_A5.ipynb) 从 `rerun/robotarium/simulation` 获取模拟参照。下载结果按次放在 `rerun/robotarium/returns`，保留官方原件。生成的单文件、模拟数据和实验回传不进入 Git。

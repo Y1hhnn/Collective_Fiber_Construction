@@ -1,0 +1,303 @@
+"""Single-file Robotarium experiment. Four robots. All fiber events are virtual.
+One submission per file. The local simulator and the testbed use the same policy.
+"""
+import json
+import math
+import random
+import time
+import warnings
+from collections import Counter
+from types import SimpleNamespace
+
+import numpy as np
+import rps.robotarium as robotarium
+from rps.utilities.barrier_certificates import create_uni_barrier_certificate_with_boundary
+
+# INSERT_CASE
+
+# More clearance at the end rows than in the unfiltered A5 point-tracking study.
+DY, BOTTOM, PARK_Y = .060, -.60, -.85
+MAX_SECONDS = 120 if PASSES == 2 else 480
+CBF_RADIUS, CBF_PROJECTION, CBF_GAIN = .15, .01, 1000.
+WHEEL_CAP, YAW_CAP = .179, 2.8
+SCHEMA = "fiber-a5-field-v1"
+
+# B=4 is the team size. N=12 only preserves A5 random-tape indexing.
+# INSERT_A5_CONTROLLER
+
+
+class ObservedSheet(Sheet):
+    """Log observations before any new reservation, including rejected attempts."""
+    def __init__(self):
+        super().__init__(SEED, YIELD)
+        self.attempts = []
+
+    def propose(self, i, t, poses):
+        k = len(self.paths[i])-1
+        p, row = divmod(k,H)
+        z, dz = (row,1) if p%2 == 0 else (H-row,-1)
+        x = self.paths[i][-1]
+        duration, coin = self.noise[i+B*p][row]
+        forced = int(coin < P_TURN)
+        pref = -self.heading[i] if forced else self.heading[i]
+        seen = [q for q in self.done[min(z,z+dz)] if abs(x-q)<=SENSE]
+        sides = []
+        choices = []
+        for s in (-1,1):
+            if not 0 <= x+s <= W:
+                sides.extend((-1,0,-1))
+                continue
+            load = self.loads[edge_for(x,z,s,dz)]
+            pressure = sum((SENSE+1-abs(x+.5*s-q))/(SENSE+1) for q in seen)
+            goal = xy(x+s,z+dz)
+            blockers = sum(1 << j for j in range(B) if j != i and
+                           clash(poses[i],goal,poses[j],self.goal[j] if self.moves[j]
+                                 or self.parking[j] or self.dodge[j] else poses[j]))
+            sides.extend((load,pressure,blockers))
+            score = 0 if forced else round(-pressure+INERTIA*(s==pref),9)
+            choices.append((-load,score,s==pref,s))
+        super().propose(i,t,poses)
+        chosen = self.moves[i][0] if self.moves[i] else 0
+        self.attempts.append((t,i,k,x,z,dz,duration,coin,forced,pref,len(seen),
+                              *sides,max(choices)[-1],chosen))
+
+    def state(self, i, x):
+        # Record state after arrival handling / scheduling, before sending this command.
+        mode = (0 if self.epoch is None else 1 if self.moves[i] else
+                2+self.dodge[i] if self.dodge[i] else 6 if self.parking[i] else
+                7 if self.parked[i] else 8 if self.misses[i] else 2)
+        k = len(self.paths[i])-1
+        return (mode,k,k//H,self.paths[i][-1],self.heading[i],self.misses[i],
+                self.waits[i],math.dist(self.goal[i],x[:2,i]))
+
+
+SENSORS = {
+    "imu_orientation": ("get_orientations",1),
+    "encoder": ("get_encoders",2),
+    "gyro": ("get_gyros",3),
+    "acc": ("get_accelerations",3),
+    "mag": ("get_magnetic_fields",3)
+}
+COLUMNS = {
+    "clock": "tick nominal_s host_elapsed_s compute_s step_return_s",
+    "state": "mode segments passes slot heading missed_retries waits goal_error_m",
+    "safety": "min_xy_m min_offset_m min_wall_m peak_wheel_mps scale filter_changed",
+    "events": "arrival_tick robot k x z dx dz start_tick endpoint_error_m",
+    "attempts": ("tick robot k x z dz duration_draw turn_draw forced preferred seen "
+                 "left_load left_pressure left_blockers right_load right_pressure "
+                 "right_blockers ranked chosen"),
+    "detours": "tick robot phase goal_x_m goal_y_m",
+    "retreat": "tick robot goal_x_m goal_y_m"
+}
+MODES = ["align","deposit","ready_or_pause","sidestep","hold","return","parking","parked","wait"]
+PAIRS = np.triu_indices(B,1)
+
+
+def distances(x, bounds):
+    xy0 = x[:2]
+    proxy = xy0 + .025*np.array([np.cos(x[2]),np.sin(x[2])])
+    def closest(p):
+        return np.linalg.norm(p[:,PAIRS[0]]-p[:,PAIRS[1]],axis=0).min()
+    return (closest(xy0),closest(proxy),
+            min(min(x[0])-bounds[0],bounds[1]-max(x[0]),min(x[1])-bounds[2],bounds[3]-max(x[1])))
+
+
+class Record:
+    def __init__(self, r, sheet, bounds, source, init_seconds):
+        self.sheet = sheet
+        self.n = 0
+        self.bad = Counter()
+        self.limit = int(MAX_SECONDS/DT)
+        self.a = {}
+        for name, dim in dict(vicon_pose=3, **{k:v[1] for k,v in SENSORS.items()},
+                              nominal_command=2, command=2, goal=2, state=8).items():
+            self.a[name+"_array"] = np.full((dim,B,self.limit),np.nan)
+        for k in ("clock","safety"):
+            self.a[k] = np.full((len(COLUMNS[k].split()),self.limit),np.nan)
+        self.meta = dict(schema=SCHEMA,build=BUILD,case=CASE,source=source,seed=SEED,sidestep=YIELD,
+                         controller="A5 full-history M",N=B,passes=PASSES,segments=B*H*PASSES,
+                         time_step=float(r.TIME_STEP),max_seconds=MAX_SECONDS,
+                         init_host_s=init_seconds,init_poses=start_poses().tolist(),
+                         boundary_points=bounds.tolist(),cols=W,rows=H,dx_m=DX,dy_m=DY,
+                         bottom_m=BOTTOM,parking_y_m=PARK_Y,homes=list(HOMES),sense=SENSE,
+                         start_offsets=sheet.starts,turn_probability=P_TURN,inertia=INERTIA,
+                         epsilon_m=EPS,reservation_m=RESERVE,stop_separation_m=.193,
+                         cbf_radius_m=CBF_RADIUS,projection_m=CBF_PROJECTION,cbf_gain=CBF_GAIN,
+                         wheel_cap_mps=WHEEL_CAP,yaw_cap_radps=YAW_CAP,
+                         columns=COLUMNS,modes=MODES,time_origin="first pose after Robotarium initialization")
+
+    def sensors(self, r, x, t):
+        self.a["vicon_pose_array"][:,:,t] = x
+        for name,(fn,dim) in SENSORS.items():
+            try:
+                val = np.asarray(getattr(r,fn)(),float).reshape(dim,B)
+                if not np.isfinite(val).all():
+                    raise ValueError("nonfinite reading")
+                self.a[name+"_array"][:,:,t] = val
+            except Exception as exc:
+                # Preserve the timeline if an auxiliary sensor is unavailable.
+                if not self.bad[name]:
+                    print("Sensor unavailable",name,type(exc).__name__,flush=True)
+                self.bad[name] += 1
+
+    def save(self,status):
+        s = self.sheet
+        n = self.n
+        for name,data in self.a.items():
+            np.save(name+".npy",data[...,:n],allow_pickle=False)
+        for key in ("events","attempts","detours","retreat"):
+            data = np.asarray(getattr(s,key),float).reshape(-1,len(COLUMNS[key].split()))
+            np.save(key+".npy",data,allow_pickle=False)
+        self.meta.update(status=status,frames=n,recorded_segments=len(s.events),
+                         completed_per_robot=[len(q)-1 for q in s.paths],epoch=s.epoch,
+                         waits=s.waits,detours=sum(int(event[2]==1) for event in s.detours),
+                         missing_sensor_frames=dict(self.bad))
+        data = json.dumps(self.meta,indent=2,allow_nan=False)
+        # Some prior hardware runs only returned NumPy files. Keep the full schema there.
+        np.save("run_info.npy",np.frombuffer(data.encode("utf-8"),dtype=np.uint8),allow_pickle=False)
+        try:
+            with open("meta.json","w") as out:
+                out.write(data)
+        except OSError as exc:
+            print("Use run_info.npy",type(exc).__name__,flush=True)
+        print(CASE,status,"frames",n,"segments",len(s.events),"detours",self.meta["detours"],flush=True)
+
+
+def draw_trace(r, sheet, lines):
+    # Only confirmed virtual edges. Do not draw yielding or parking as fiber.
+    ax = getattr(r,"_axes_handle",None)
+    if ax is None:
+        return
+    if not lines:
+        for color in COLORS:
+            lines.append(ax.plot([],[],color=color,lw=1.6,alpha=.85,zorder=1)[0])
+    for i,path in enumerate(sheet.paths):
+        points = [xy(slot,H-abs(H-k%(2*H))) for k,slot in enumerate(path)]
+        lines[i].set_data(*zip(*points))
+
+
+def control(r, s, rec, bounds, show):
+    cbf = create_uni_barrier_certificate_with_boundary(
+        safety_radius=CBF_RADIUS,projection_distance=CBF_PROJECTION,
+        barrier_gain=CBF_GAIN,boundary_points=bounds.copy())
+    start = None
+    last_progress = 0
+    last_count = 0
+    lines = []
+    previous = 0.
+    for t in range(rec.limit):
+        pose = r.get_poses()
+        stamp = time.monotonic()
+        if start is None:
+            start = stamp
+            rec.meta["host_unix_s"] = time.time()
+        elapsed = stamp-start
+        nominal = np.zeros((2,B))
+        sent = np.zeros_like(nominal)
+        scale = 1.
+        try:
+            x = np.asarray(pose,dtype=float).copy()
+            if x.shape!=(3,B):
+                x = np.full((3,B),np.nan)
+            rec.sensors(r,x,t)
+            gaps = distances(x,bounds)
+            if not np.isfinite(x).all():
+                s.stopped = "invalid_pose"
+            elif elapsed-previous > .45:
+                s.stopped = "late_frame"
+            elif gaps[0]<.193 or gaps[1]<=.135 or gaps[2]<.07:
+                s.stopped = "guard"
+            elif t==rec.limit-1 or elapsed>=MAX_SECONDS:
+                s.stopped = "timeout"
+            else:
+                nominal = s.update(x,t)
+            previous = elapsed
+            if len(s.events)!=last_count:
+                last_progress = t
+                last_count = len(s.events)
+                if show:
+                    try:
+                        draw_trace(r,s,lines)
+                    except Exception as exc:
+                        print("Plot disabled",type(exc).__name__)
+                        show = False
+            if s.stopped=="running" and t-last_progress>int(25/DT):
+                s.stopped = "no_progress"
+            if s.stopped=="running":
+                with warnings.catch_warnings(record=True) as caught:
+                    warnings.simplefilter("always")
+                    safe = cbf(nominal.copy(),x)
+                if any("QP failed" in str(w.message) for w in caught) or not np.isfinite(safe).all():
+                    s.stopped = "filter_failure"
+                else:
+                    # Uniform reduction preserves safe commands when zero is feasible.
+                    scale = 1/max(1.,max(abs(safe[0])+.055*abs(safe[1]))/WHEEL_CAP,
+                                  max(abs(safe[1]))/YAW_CAP)
+                    sent = safe*scale
+            if time.monotonic()-stamp>.25:
+                s.stopped = "late_control"
+                sent.fill(0)
+            rec.a["nominal_command_array"][:,:,t] = nominal
+            rec.a["command_array"][:,:,t] = sent
+            rec.a["goal_array"][:,:,t] = np.array(s.goal).T
+            rec.a["state_array"][:,:,t] = np.array([s.state(i,x) for i in range(B)]).T
+            rec.a["safety"][:,t] = (*gaps,max(abs(sent[0])+.055*abs(sent[1])),scale,
+                                    float(np.max(abs(sent-nominal))>1e-4))
+            before = time.monotonic()
+        except BaseException:
+            r.set_velocities(np.arange(B),np.zeros((2,B)))
+            r.step()
+            raise
+        r.set_velocities(np.arange(B),sent.copy())
+        r.step()
+        rec.a["clock"][:,t] = t,t*DT,elapsed,before-stamp,time.monotonic()-start
+        rec.n = t+1
+        if s.stopped!="running":
+            break
+        # Initial snapshot and periodic backups in case of an external interruption.
+        if rec.n%1800==0 or rec.n==1:
+            rec.save("checkpoint")
+
+
+def run(show=True, realtime=True, source="unverified"):
+    # Only a local runner may mark a run as simulation. Hardware provenance is
+    # established from the returned dashboard bundle, never guessed from a flag.
+    try:
+        with open("run_info.npy","rb"):
+            raise FileExistsError("Use a separate empty working directory for each run.")
+    except FileNotFoundError:
+        pass
+    random.seed(SEED)
+    np.random.seed(SEED)
+    s = ObservedSheet()
+    print("Starting",CASE,"robots",B,"passes",PASSES,"yield",YIELD,flush=True)
+    stamp = time.monotonic()
+    r = robotarium.Robotarium(number_of_robots=B,initial_conditions=start_poses(),
+                              show_figure=show,sim_in_real_time=realtime)
+    bounds = np.asarray(r.BOUNDARIES,dtype=float).reshape(4)
+    if abs(float(r.TIME_STEP)-DT)>1e-6 or not np.allclose(bounds,[-1.6,1.6,-1.,1.]):
+        raise ValueError("Unexpected arena or clock")
+    rec = Record(r,s,bounds,source,time.monotonic()-stamp)
+    try:
+        control(r,s,rec,bounds,show)
+    except BaseException as exc:
+        s.stopped = "exception"
+        rec.meta["exception"] = type(exc).__name__
+        print("Aborting",type(exc).__name__,flush=True)
+        try:
+            r.get_poses()
+        except Exception:
+            pass
+        try:
+            r.set_velocities(np.arange(B),np.zeros((2,B)))
+            r.step()
+        finally:
+            rec.save(s.stopped)
+        raise
+    rec.save(s.stopped)
+    r.debug()
+    return rec.meta
+
+
+if __name__ == "__main__":
+    run()

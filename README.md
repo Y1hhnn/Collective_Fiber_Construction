@@ -24,7 +24,7 @@ MAE 6870 · Engineering Collective Intelligence · Yihan Zhao
 
 三维执行仿真中，Fixed 完成 231/240 次，Mobile 完成 228/240 次。Robotarium 本地仿真从指定姿态出发时，侧移让行使完工数从 1/20 增至 20/20。计入模拟器的随机驶入过程后，从 0/20 增至 16/20。没有提交实机任务。
 
-[A5 报告与复现命令](surface_study/A5-Geometry-Validation.md) · [跨几何及执行效应图](surface_study/data/a5/A5-Validation.png) · [轨迹审计](surface_study/data/a5/audit.json)
+[A5 报告与复现命令](surface_study/A5-Geometry-Validation.md) · [Robotarium 实机脚本与回传分析](examples/README.md#a5-robotarium-实机提交准备) · [跨几何及执行效应图](surface_study/data/a5/A5-Validation.png) · [轨迹审计](surface_study/data/a5/audit.json)
 
 ## 反事实预测开发集 · A3
 

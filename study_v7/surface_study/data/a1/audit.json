@@ -1,0 +1,44 @@
+{
+  "protocol": "A1-cylinder-v1",
+  "paired_seeds": 500,
+  "platform_seed_pairs": 1000,
+  "paths": 5000,
+  "depositions": 5760000,
+  "score_rows": 9000,
+  "scored_fields": 27000,
+  "uncached_rechecks": 108,
+  "fixed_max_reach": 6,
+  "mobile_max_reach": 18,
+  "seam_crossings": 160355,
+  "fixed_no_join_end_band_cap": 14.180882684764718,
+  "target_end_band_inner_pct": [
+    16.716993566062484,
+    16.51645386559104
+  ],
+  "observation_x_platform": {
+    "n": 500,
+    "mean": -6.9816704914034,
+    "lo": -7.581397891523363,
+    "hi": -6.381943091283437
+  },
+  "observation_x_joining": {
+    "fixed": {
+      "n": 500,
+      "mean": 1.6051018284754,
+      "lo": 1.1973556627803095,
+      "hi": 2.0128479941704907
+    },
+    "mobile": {
+      "n": 500,
+      "mean": -7.4993361473368,
+      "lo": -8.02126639908535,
+      "hi": -6.977405895588249
+    }
+  },
+  "observation_x_joining_x_platform": {
+    "n": 500,
+    "mean": -9.104437975812202,
+    "lo": -9.769043581270953,
+    "hi": -8.43983237035345
+  }
+}

@@ -26,17 +26,28 @@ def panel(span,fam):
     if fam=='meridians': return (span%B+span//B)%4
     return sheet(span) if fam=='closed' else 0
 
-def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, audit=None):
+def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, audit=None,
+         observation_log=None, flip_at=None):
     """Specialization of open_surface.build for wrapping and a second chart.
     The same reservation, local pressure, noise and clock are used throughout.
     On the cylinder 'fixed' filters actions by distance from the initial base.
     A local routing bonus sees only the span start, current slot, band and move.
     An optional append-only audit receives the decision after it is made.
+    In Study I, observation_log compares both masks before committing a move.
+    flip_at=(agent, pass, step) changes the mask at that decision only (zero based).
+    Neither option changes the draw order, contact detection or action availability.
     """
     assert mode in ('M','Base','MaskOld') and fam in ('open','closed','periodic','meridians')
     periodic = fam=='periodic'
     if platform not in PLATFORMS or (not periodic and (platform=='fixed' or bonus is not None)):
         raise ValueError('Only the periodic cylinder supports platform and routing controls')
+    probe = observation_log is not None
+    if probe or flip_at is not None:
+        if not periodic or mode == 'Base' or bonus is not None:
+            raise ValueError('Observation experiments require target-blind M or MaskOld')
+        if flip_at is not None and (not isinstance(flip_at, tuple) or len(flip_at) != 3 or
+                any(type(v) is not int or not 0 <= v < n for v,n in zip(flip_at,(B,passes,H)))):
+            raise ValueError('Invalid intervention address')
     w = W if periodic else H
     homes, starts, heading, noise = tape(seed)
     if type(passes) is not int or passes < 1:
@@ -78,13 +89,18 @@ def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, a
         def cell(q):
             q=q%w if periodic else q
             return (page,q,band) if axis else (page,band,q)
+        masked = (mode == 'MaskOld') != (flip_at == (i,p,r))
         seen=[]
+        if probe:
+            alternative = []
         if mode!='Base':
             for q in range(x-SENSE,x+SENSE):
                 for other,_,_ in placed.get(cell(q),()):
-                    if mode=='MaskOld' and other%B!=i and other//B<p:
-                        continue
-                    seen.append(q+.5)
+                    old = other%B!=i and other//B<p
+                    if not (masked and old):
+                        seen.append(q+.5)
+                    if probe and (masked or not old):
+                        alternative.append(q+.5)
         dt,coin=noise[span][r]
         forced=coin<P_TURN
         pref=-heading[i] if forced else heading[i]
@@ -94,12 +110,16 @@ def walk(seed, fam, mode='M', *, passes=PASSES, platform='mobile', bonus=None, a
             directions = tuple(s for s in directions if distance(x+s, home) <= REACH)
         elif not periodic:
             directions = tuple(s for s in directions if 0<x+s<w)
-        def rank(s):
-            pressure=sum((SENSE+1-abs(x+.5*s-q))/(SENSE+1) for q in seen)
+        def rank(s, traces=seen):
+            pressure=sum((SENSE+1-abs(x+.5*s-q))/(SENSE+1) for q in traces)
             target_term = bonus(points[i][p*H][0],x,band,s) if bonus is not None else 0.
             val=0 if forced else round(-pressure+INERTIA*(s==pref)+target_term,9)
             return (-loads[cell(min(x,x+s)),s*fwd],val,s==pref)
         s=max(directions,key=rank)
+        if probe:
+            other_choice = max(directions, key=lambda d: rank(d, alternative))
+            free = len(directions)==2 and not forced and rank(-1)[0]==rank(1)[0]
+            observation_log.append((i,p,r,free,abs(len(seen)-len(alternative)),s,other_choice))
         if audit is not None:
             audit.append((i,p,r,t,x,band,tuple(seen),directions,forced,pref,
                           tuple(rank(d) for d in directions),s))

@@ -61,3 +61,11 @@ results/
 /surface_study/data/pass_extension/*
 !/surface_study/data/pass_extension/means.csv
 !/surface_study/data/pass_extension/contrasts.csv
+!/surface_study/data/a2/
+/surface_study/data/a2/*
+!/surface_study/data/a2/A2-Study-I.png
+!/surface_study/data/a2/protocol.json
+!/surface_study/data/a2/audit.json
+!/surface_study/data/a2/contrasts.csv
+!/surface_study/data/a2/means.csv
+!/surface_study/data/a2/temporal.csv

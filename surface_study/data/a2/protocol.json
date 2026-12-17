@@ -1,0 +1,43 @@
+{
+  "study": "A2-cylinder-v1",
+  "parent": "A1-cylinder-v1",
+  "target_sha256": "15bf9279421b51a0a3cdcb9dc72b1e6c7a5b0934a7d8f0eceabdd77ffafbea25",
+  "first": 210000,
+  "last": 210499,
+  "passes": [
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "platforms": [
+    "fixed",
+    "mobile"
+  ],
+  "random_rate": 0.3,
+  "matched_k": {
+    "12": 108,
+    "16": 144,
+    "20": 180
+  },
+  "draws": 4,
+  "stage_passes": [
+    [
+      1,
+      4
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      9,
+      12
+    ]
+  ],
+  "stage_draws_per_baseline": 1,
+  "unit": "paired construction seed",
+  "eligible": "two reachable directions, equal reserved load, no forced turn",
+  "sampling": "one uniform disagreement per stage and baseline, weighted by disagreements / eligible"
+}

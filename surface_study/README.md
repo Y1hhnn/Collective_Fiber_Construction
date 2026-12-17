@@ -8,8 +8,13 @@
 | A0 · 接合基线 | 对照无接合、随机接合和局部接合规则 | [接合验证](Joining-Baseline-Validation.md) |
 | A0 · 材料累积 | 独立测试每台 4 至 20 趟，比较读取和遮蔽旧材料 | [趟数扩展](Pass-Extension.md) |
 | A1 · 双平台验证 | 统一固定臂和移动平台的动作、观测、目标与统计单位 | [基线报告](A1-Baseline-Validation.md) |
+| A2 · 材料反馈与接合 | 趟数、无接合重放、等夹扣密度和单步观测干预 | [Study I 开发实验](A2-Material-Stigmergy.md) |
 
 A0 是探索性试验，部分表格保留历史诊断指标。当前评价以 A1 的 Density TV Error 和 Target Swap Penalty 为准。预测模型训练和正式对照留待后续阶段。
+
+## A2 结果
+
+[协议](data/a2/protocol.json) · [均值](data/a2/means.csv) · [配对差与交互](data/a2/contrasts.csv) · [分期干预](data/a2/temporal.csv) · [审计](data/a2/audit.json) · [主图](data/a2/A2-Study-I.png)
 
 ## A1 结果
 

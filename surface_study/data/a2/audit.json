@@ -1,0 +1,25 @@
+{
+  "study": "A2-cylinder-v1",
+  "seeds": 500,
+  "baseline_paths": 10000,
+  "baseline_depositions": 11520000,
+  "no_join_replays": 2000,
+  "matched_replays": 24000,
+  "excluded_matched_pairs": {
+    "fixed_matched_12": 0,
+    "fixed_matched_16": 0,
+    "fixed_matched_20": 0,
+    "mobile_matched_12": 0,
+    "mobile_matched_16": 0,
+    "mobile_matched_20": 0
+  },
+  "audited_decisions": 2304000,
+  "free_decisions": 1170394,
+  "disagreements": 263905,
+  "single_flips": 6000,
+  "target_blind_max_abs_swap": 0.0,
+  "regenerated_seeds": [
+    210000,
+    210499
+  ]
+}

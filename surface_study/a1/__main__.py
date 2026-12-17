@@ -1,4 +1,4 @@
-"""Run Phase A1, check its archive, or replay any single baseline from study_v7."""
+"""Run Phase A1, check its archive, or replay any single baseline from the repository root."""
 import argparse
 import json
 from pathlib import Path

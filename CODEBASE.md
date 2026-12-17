@@ -1,8 +1,8 @@
 # 仿真代码与数据
 
-[项目首页与快速复现](../README.md) · [研究与实验索引](surface_study/README.md)
+[项目首页与快速复现](README.md) · [研究与实验索引](surface_study/README.md)
 
-以下模块共用此目录作为 Python 的运行目录。
+以下模块共用仓库根目录作为 Python 的运行目录。
 
 | 位置 | 用途 |
 | --- | --- |

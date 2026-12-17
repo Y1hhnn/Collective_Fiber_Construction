@@ -83,7 +83,7 @@ $$
 - 96 个开发种子为 201000–201095，验证使用 202000–202499。已在[冻结配置](a1/protocol.json)记录目标文件 SHA-256、选参准则、规则与后续预留种子。A2 至 A4 的数据尚未使用。
 - 两次从头运行得到完全相同的七份 CSV、审计记录和全部存档数组。当前仓库保留 9 项 A1 测试和 13 项密度及曲面相关测试。
 
-在 study_v7 下运行。依赖为 Python 3.9+、NumPy、SciPy、pandas。绘图另需 Matplotlib，完整测试需要支持 C++14 的 `c++` 编译器。下列命令使用临时目录，保留随附结果。
+在仓库根目录运行。依赖为 Python 3.9+、NumPy、SciPy、pandas。绘图另需 Matplotlib，完整测试需要支持 C++14 的 `c++` 编译器。下列命令使用临时目录，保留随附结果。
 
 ```sh
 export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1

@@ -1,6 +1,6 @@
 """Design-scale material fractions and a separate projection-resolution check.
 
-Run python3 -m surface_study.density_screen <out> in study_v7. No policy is fit.
+Run python3 -m surface_study.density_screen <out> in the repository root. No policy is fit.
 The mass proxy is deposited arclength, conserved after the network shortens.
 """
 from pathlib import Path

@@ -1,6 +1,6 @@
 # 实验索引
 
-[研究路线](Project-Design.md) · [快速复现](../../README.md) · [代码与数据](../README.md)
+[研究路线](Project-Design.md) · [快速复现](../README.md) · [代码与数据](../CODEBASE.md)
 
 | 研究阶段 | 可复核内容 | 记录 |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ A0 是探索性试验，部分表格保留历史诊断指标。当前评价以 A
 
 ## 补充几何检查
 
-球面检查用于估计锚固方式对可达深度的影响。它使用独立的几何与计量参数，结果见[双经圈](data/ring_only_means.csv)和[锚固对照](data/sphere_anchor_means.csv)。在 `study_v7` 下运行以下命令。
+球面检查用于估计锚固方式对可达深度的影响。它使用独立的几何与计量参数，结果见[双经圈](data/ring_only_means.csv)和[锚固对照](data/sphere_anchor_means.csv)。在仓库根目录运行以下命令。
 
 ```sh
 python3 -m surface_study.ring_only_check rerun/ring_only.csv

@@ -215,4 +215,4 @@ PJ 分两层检验。先锁定路径与交叉机会，独立重放不同接合�
 
 **数据复核**　[趟数筛查](data/joining/locked_means.csv)取 159000–159499 各种子的 Random 减 MaskOld_Random。[接合复核](data/joining/pass_contrasts.csv)取 160000–160499 各种子的 fixed12_diagonal 减 equalK_diagonal，再减去 fixed12_checkerboard 与 equalK_checkerboard 之差。上述探索性区间均以 500 个种子内配对差的样本标准误乘以 t 分布临界值计算，未经多重比较校正。两批试验独立，表中数值不混用。
 
-**参考记录**　[计量与目标校准](Density-Pilot.md) · [接合与趟数验证](Joining-Baseline-Validation.md) · [双经圈校验脚本](ring_only_check.py) · [基线验证](A1-Baseline-Validation.md) · [执行示例](../../examples/README.md)
+**参考记录**　[计量与目标校准](Density-Pilot.md) · [接合与趟数验证](Joining-Baseline-Validation.md) · [双经圈校验脚本](ring_only_check.py) · [基线验证](A1-Baseline-Validation.md) · [执行示例](../examples/README.md)

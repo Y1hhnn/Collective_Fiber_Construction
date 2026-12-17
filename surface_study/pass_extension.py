@@ -1,4 +1,4 @@
-"""Follow-up to the four-agent material-history screen. Run from study_v7.
+"""Follow-up to the four-agent material-history screen. Run from the repository root.
 Uses existing point policies, fixed targets and material accounting. No PR/PJ or hardware.
 """
 import argparse

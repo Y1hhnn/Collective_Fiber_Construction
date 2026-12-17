@@ -59,7 +59,7 @@ Hybrid 继承了首次遇到一对新铺设跨即接合的规则。再次相遇�
 
 ## 复现
 
-在 study_v7 目录运行。可把 d 指向新目录，避免改写已有结果。
+在仓库根目录运行。可把 d 指向新目录，避免改写已有结果。
 
 ```sh
 export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1

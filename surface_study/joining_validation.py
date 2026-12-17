@@ -1,6 +1,6 @@
 """Paired control screen, cylinder, conserved volumetric material fractions.
 
-Run from study_v7 with python3 -m surface_study.joining_validation DEST --workers 4.
+Run from the repository root with python3 -m surface_study.joining_validation DEST --workers 4.
 Each seed is a construction replicate. Freeze the existing 3 targets across pass
 counts. Actions never affect routing in this screen. No learned PJ/PR models.
 """

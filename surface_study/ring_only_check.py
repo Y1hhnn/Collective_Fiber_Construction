@@ -1,5 +1,5 @@
 """Check the existing meridians chart with 12 ring-to-ring passes.
-Run from study_v7 with python3 -m surface_study.ring_only_check /tmp/rings.csv
+Run from the repository root with python3 -m surface_study.ring_only_check /tmp/rings.csv
 The old configuration is a reference, not a matched-path anchor intervention.
 """
 import argparse

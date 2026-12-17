@@ -1,5 +1,5 @@
 """Closed sphere. Compare permanent supports on identical routes and clip sets.
-Coordinates are normalized by sphere radius. Run from study_v7:
+Coordinates are normalized by sphere radius. Run from the repository root:
 python3 -m surface_study.sphere_anchors output.csv --checks
 
 wave fixes the 8 fiber ends plus 44 intermediate reversals. shift6 and shift12

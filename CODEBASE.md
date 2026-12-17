@@ -9,6 +9,7 @@
 | [surface_study/a1](surface_study/a1/) | 双平台基线、冻结协议、种子配对、重放、审计和绘图 |
 | [surface_study/a2](surface_study/a2/) | 材料累积、夹扣重放、分期单步干预与配对统计 |
 | [surface_study/a3](surface_study/a3/) | 反事实采样、岭回归、冻结策略、动作回放与闭环验证 |
+| [surface_study/a4](surface_study/a4/) | 正式留出实验、等数量接合对照、配对检验与逐种子审计 |
 | [Figures.ipynb](Figures.ipynb) | 各阶段的图表源代码与已执行输出，使用 Matplotlib 默认样式 |
 | [surface_study/geometry.py](surface_study/geometry.py) | 异步铺设、周期坐标、工作域和交叉事件 |
 | [surface_study/density_screen.py](surface_study/density_screen.py) | 沿释放后的线段积分，按原始铺设长度计算材料份额 |

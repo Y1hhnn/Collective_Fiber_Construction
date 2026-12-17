@@ -10,8 +10,16 @@
 | A1 · 双平台验证 | 统一固定臂和移动平台的动作、观测、目标与统计单位 | [基线报告](A1-Baseline-Validation.md) |
 | A2 · 材料反馈与接合 | 趟数、无接合重放、等夹扣密度和单步观测干预 | [Study I 开发实验](A2-Material-Stigmergy.md) |
 | A3 · 反事实预测 | 选路与接合的单步对照、模型冻结和全程验证 | [Study II 开发实验](A3-Counterfactual-Prediction.md) |
+| A4 · 主实验 | 正式测试集上的两项研究、平台与图案交互、等夹扣数对照 | [主实验报告](A4-Main-Experiments.md) |
 
-A0 是探索性试验，部分表格保留历史诊断指标。当前评价以 A1 的 Density TV Error 和 Target Swap Penalty 为准。A3 已冻结预测模型，正式对照留待 A4。
+A0 是探索性试验，部分表格保留历史诊断指标。当前评价以 A1 的 Density TV Error 和 Target Swap Penalty 为准。A4 的 500 个测试种子与前面各阶段互不重叠。
+
+## A4 结果
+
+[方案](a4/protocol.json) · [样本量灵敏度](a4/precision.csv) · [全部校正检验](data/a4/tests.csv) · [审计](data/a4/audit.json) · [主图](data/a4/A4-Main.png) · [分目标与选点](data/a4/A4-Targets.png)
+
+- Study I　[均值](data/a4/study_i_means.csv) · [配对差](data/a4/study_i_contrasts.csv) · [分期干预](data/a4/temporal.csv)
+- Study II　[均值](data/a4/study_ii_means.csv) · [配对差](data/a4/study_ii_contrasts.csv) · [行动均值](data/a4/action_means.csv) · [单步诊断](data/a4/diagnostics.csv)
 
 ## A3 结果
 

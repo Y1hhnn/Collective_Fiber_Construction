@@ -81,3 +81,16 @@ results/
 !/surface_study/data/a3/action_means.csv
 !/surface_study/data/a3/means.csv
 !/surface_study/data/a3/contrasts.csv
+!/surface_study/data/a4/
+/surface_study/data/a4/*
+!/surface_study/data/a4/A4-Main.png
+!/surface_study/data/a4/A4-Targets.png
+!/surface_study/data/a4/audit.json
+!/surface_study/data/a4/tests.csv
+!/surface_study/data/a4/study_i_means.csv
+!/surface_study/data/a4/study_i_contrasts.csv
+!/surface_study/data/a4/study_ii_means.csv
+!/surface_study/data/a4/study_ii_contrasts.csv
+!/surface_study/data/a4/temporal.csv
+!/surface_study/data/a4/action_means.csv
+!/surface_study/data/a4/diagnostics.csv

@@ -4,15 +4,25 @@ MAE 6870 · Engineering Collective Intelligence · Yihan Zhao
 
 四台机器人在圆柱模具上各铺设一根连续纤维。每台往返铺设 12 趟，每趟 24 步，共 1,152 段。移除模具后，两端固定环和交叉处的夹扣共同约束纤维。研究关注两个问题。机器人能否借助同伴留下的材料协调建造？在选路或接合前预测局部动作的后果，能否进一步改善脱模后的三维材料分布？
 
-[研究设计](surface_study/Project-Design.md) · [绘图 Notebook](Figures.ipynb) · [A3 反事实预测](surface_study/A3-Counterfactual-Prediction.md) · [A2 材料反馈与接合](surface_study/A2-Material-Stigmergy.md) · [A1 验证报告](surface_study/A1-Baseline-Validation.md) · [实验索引](surface_study/README.md) · [执行示例](examples/README.md)
+[研究设计](surface_study/Project-Design.md) · [A4 主实验](surface_study/A4-Main-Experiments.md) · [绘图 Notebook](Figures.ipynb) · [A3 反事实预测](surface_study/A3-Counterfactual-Prediction.md) · [A2 材料反馈与接合](surface_study/A2-Material-Stigmergy.md) · [A1 验证报告](surface_study/A1-Baseline-Validation.md) · [实验索引](surface_study/README.md) · [执行示例](examples/README.md)
 
-## 当前结果 · A3
+## A4 主实验 · 500 个独立测试种子
+
+**材料反馈的作用随运动范围和接合条件改变。** 在 12 趟、30% 随机接合下，读取同伴早期铺料使 Fixed 的平均密度误差增加 2.57 个百分点，使 Mobile 降低 4.01 个百分点。移除夹扣后，Mobile 的效应变为增加 4.07 个百分点。
+
+![四个机器人在两平台上的材料反馈、预测选路与接合效应](surface_study/data/a4/A4-Main.png)
+
+与反应式选路和接合相比，同时启用 PR 与 PJ 使 Fixed 的 TV 降低 5.41 个百分点。Mobile 上，PR 使目标交换代价升高 0.44 个百分点，平均 TV 的变化区间包含零。PJ 使 TV 降低 0.75 个百分点，同时使交换代价下降 1.23 个百分点。图中前三幅越低越好，第四幅越高越好。
+
+[主实验报告](surface_study/A4-Main-Experiments.md) · [运行前方案](surface_study/a4/protocol.json) · [配对检验与 Holm 校正](surface_study/data/a4/tests.csv) · [目标与等夹扣数对照](surface_study/data/a4/A4-Targets.png)
+
+## 反事实预测开发集 · A3
 
 在 250 个留出开发种子上，预测接合（PJ）使固定平台的平均密度误差降低 4.00 个百分点，移动平台降低 0.54 个百分点。移动平台的目标交换代价同时下降 1.21 个百分点，说明成品对指定图案的匹配优势减弱。预测选路（PR）使固定平台的平均密度误差降低 1.25 个百分点，移动平台未观察到明确改善。
 
 ![单步干预与全程预测的配对结果](surface_study/data/a3/A3-Prediction.png)
 
-前两幅图越低越好，第三幅图越高越好。A3 使用独立的训练、参数选择和留出验证种子。正式检验留待 A4。详见 [A3 报告](surface_study/A3-Counterfactual-Prediction.md)。
+前两幅图越低越好，第三幅图越高越好。A3 使用独立的训练、参数选择和留出验证种子。A4 直接使用这里冻结的模型。详见 [A3 报告](surface_study/A3-Counterfactual-Prediction.md)。
 
 ## 材料反馈与接合 · A2
 
@@ -46,9 +56,20 @@ python3 -m surface_study.a3 replay 230250 fixed
 python3 -m surface_study.a1 replay 202000 fixed C --out rerun/fixed-C.json
 ```
 
+### A4 正式实验
+
+从仓库中的冻结输入即可重跑。首次运行使用新的输出目录。已有逐种子记录时可直接使用 `check` 复核。单种子回放无需先跑整批实验。
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -m surface_study.a4 replay 240000 mobile
+python3 -m surface_study.a4 run rerun/a4 --workers 8
+python3 -m surface_study.a4 check rerun/a4
+```
+
 ### 图表与 A3
 
-在 Jupyter 中打开 [Figures.ipynb](Figures.ipynb) 并运行全部单元格即可重绘三张图，使用 Matplotlib 默认样式。仓库内的汇总表已足够。也可从仓库根目录运行同一 Notebook，刷新 PNG 和内嵌预览。
+在 Jupyter 中打开 [Figures.ipynb](Figures.ipynb) 并运行全部单元格即可重绘五张图，使用 Matplotlib 默认样式。仓库内的汇总表已足够。也可从仓库根目录运行同一 Notebook，刷新 PNG 和内嵌预览。
 
 ```sh
 python3 -m surface_study.figures --save-notebook

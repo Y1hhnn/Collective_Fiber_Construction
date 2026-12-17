@@ -66,6 +66,59 @@ def folders(root):
     return sorted(runs)
 
 
+def observation(m):
+    # The original full-history submissions predate the observation field.
+    return m.get("observation", "FullHistory")
+
+
+def trace_flags(m, d):
+    """Replay measured arrivals and reservations independently of the submitted script."""
+    mode = observation(m)
+    if mode not in ("FullHistory", "MaskOld"):
+        return {"unknown_observation"}
+    flags = set()
+    bands, loads = {}, {}
+    radius = m["sense"]
+    events = iter(d["events"])
+    event = next(events, None)
+    for a in d["attempts"]:
+        tick, robot, k, x, z, dz = map(int, a[:6])
+        while event is not None and event[0] <= tick:
+            _, owner, j, u, v, du, dv = map(int, event[:7])
+            bands.setdefault(min(v, v + dv), []).append((u + du / 2, owner, j // m["rows"]))
+            event = next(events, None)
+        band = min(z, z + dz)
+        visible = [
+            q
+            for q, owner, p in bands.get(band, ())
+            if abs(x - q) <= radius
+            and not (mode == "MaskOld" and owner != robot and p < k // m["rows"])
+        ]
+        if len(visible) != a[10]:
+            flags.add("trace_mismatch")
+        choices = []
+        for side, col in ((-1, 11), (1, 14)):
+            if not 0 <= x + side <= m["cols"]:
+                continue
+            edge = (band, min(x, x + side), side * dz)
+            load = loads.get(edge, 0)
+            if a[col] != load:
+                flags.add("load_mismatch")
+            pressure = sum(1 - abs(x + side / 2 - q) / (radius + 1) for q in visible)
+            if abs(pressure - a[col + 1]) > 1e-8:
+                flags.add("trace_mismatch")
+            preferred = int(side == a[9])
+            score = 0 if a[8] else round(-pressure + m["inertia"] * preferred, 9)
+            choices.append((-load, score, preferred, side, a[col + 2]))
+            if a[-1] == side:
+                loads[edge] = load + 1
+        choices.sort(reverse=True)
+        chosen = next((s for _, _, _, s, blocked in choices if not blocked), 0)
+        if not choices or a[-2] != choices[0][3] or a[-1] != chosen:
+            flags.add("ranking_mismatch")
+    return flags
+
+
 def check(m, d):
     """Reconstruct each arrival and the commanded wheel speeds from raw samples."""
     n, steps = m["frames"], m["recorded_segments"]
@@ -136,7 +189,7 @@ def check(m, d):
     for name in SIZES:
         if name not in d or not np.isfinite(d[name]).all():
             flags.append(name + "_missing")
-    return sorted(set(flags))
+    return sorted(set(flags) | trace_flags(m, d))
 
 
 def summary(m, d):
@@ -149,6 +202,7 @@ def summary(m, d):
         case=m["case"],
         source=m["source"],
         seed=m["seed"],
+        observation=observation(m),
         sidestep=m["sidestep"],
         status=m["status"],
         audit="|".join(flags) or "ok",
@@ -178,6 +232,8 @@ def summary(m, d):
 def match(m, d, ref):
     # Align by sample index and robot ID, as in HW3. No spatial fitting.
     mr, dr = read(ref)
+    if observation(m) != observation(mr):
+        raise ValueError("Reference mismatch for observation")
     for k in (
         "build",
         "case",

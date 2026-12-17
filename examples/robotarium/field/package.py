@@ -7,7 +7,7 @@ import shutil
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from build import ROOT, HERE, build
-from review import read, report, SIZES
+from review import observation, read, report, SIZES
 
 
 def prepare(root):
@@ -36,6 +36,7 @@ def prepare(root):
                 "robots",
                 "estimated_seconds",
                 "seed",
+                "observation",
                 "sidestep",
                 "passes",
                 "experiment_id",
@@ -55,8 +56,9 @@ def prepare(root):
                     title,
                     description,
                     4,
-                    180 if row["passes"] == 2 else 600,
+                    120 if row["passes"] == 2 else 360,
                     row["seed"],
+                    row["observation"],
                     row["sidestep"],
                     row["passes"],
                     "",
@@ -71,6 +73,7 @@ def prepare(root):
             if (
                 m["source"] != "local_simulation"
                 or m["case"] != fpy.stem
+                or observation(m) != row["observation"]
                 or any(row[k] != m[k] for k in ("seed", "build", "sidestep", "passes", "segments"))
             ):
                 raise ValueError("Wrong reference for " + fpy.name)

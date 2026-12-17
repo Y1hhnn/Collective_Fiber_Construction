@@ -28,7 +28,7 @@ python3 examples/robotarium/Fiber7_planar_free.py
 
 ## A5 Robotarium 实机提交准备
 
-[运行与回传说明](robotarium/field/START_HERE.md)涵盖四机短测、两对等待与让行试验、HW3 格式的传感器日志和离线分析。实机版增加边界避障，纵向间距为 60 mm。请用同版脚本重跑本地参照。原 A5 仍使用 65 mm。
+[运行与回传说明](robotarium/field/START_HERE.md)涵盖四机短测、两对 Full History 与 MaskOld 试验（均启用 Yield）、HW3 格式的传感器日志和离线分析。实机版增加边界避障，纵向间距为 60 mm。请用同版脚本重跑本地参照。原 A5 仍使用 65 mm。
 
 从仓库根目录执行下列命令即可生成五个独立的 Python 文件。生成器从 A5 抽取选路和差速控制代码。只将单次实验的脚本提交给平台。下列命令只做本地验证，并在 `rerun/Robotarium_A5.zip` 生成提交包。已有实验记录时，请给模拟数据选择新目录。
 

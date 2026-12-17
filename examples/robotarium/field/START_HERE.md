@@ -6,35 +6,40 @@
 
 | 顺序 | 单独提交的 Python 文件 | 建议预留 | 实验设置 | 本地模拟完成段数 | 本地模拟总时长 |
 |---|---|---:|---|---:|---:|
-| 0 | `F00_Pilot_253003.py` | 180 s | 2 趟，允许侧移 | 192 / 192 | 71.87 s |
-| 1 | `F01_Yield_253001.py` | 600 s | 12 趟，允许侧移 | 1,152 / 1,152 | 289.38 s |
-| 2 | `F02_Wait_253001.py` | 600 s | 12 趟，仅等待 | 765 / 1,152 | 283.50 s |
-| 3 | `F03_Wait_253004.py` | 600 s | 12 趟，仅等待 | 764 / 1,152 | 285.09 s |
-| 4 | `F04_Yield_253004.py` | 600 s | 12 趟，允许侧移 | 1,152 / 1,152 | 299.84 s |
+| 0 | `F00_Pilot_253003.py` | 120 s | 2 趟，Full History | 192 / 192 | 71.87 s |
+| 1 | `F01_Yield_253001.py` | 360 s | 12 趟，Full History | 1,152 / 1,152 | 289.38 s |
+| 2 | `F02_MaskOld_253001.py` | 360 s | 12 趟，MaskOld | 1,152 / 1,152 | 281.72 s |
+| 3 | `F03_MaskOld_253004.py` | 360 s | 12 趟，MaskOld | 1,152 / 1,152 | 281.46 s |
+| 4 | `F04_Yield_253004.py` | 360 s | 12 趟，Full History | 1,152 / 1,152 | 299.84 s |
 
-时长建议给驶入、控制和保存留了余量。表中模拟总时长包括模拟器初始化。若界面要求分钟，填 3 或 10。脚本从首次获得控制权开始，对短测和正式试验分别设置 120 s 与 480 s 的上限，按名义步数和主机用时先到者结束。模拟器或实机的初始驶入由平台管理。
+表中模拟总时长含平台初始化。建议时间是根据模拟时长估算的，若界面要求分钟可填 2 或 6。实机耗时会变，若平台强制按预留时间结束，需要给初始化和存档留足余量。脚本内部计时从获得控制权开始，短测和正式试验的保护上限分别为 120 s 和 480 s，按名义步数和主机用时先到者结束。
 
-只跑三次时优先 0、1、2。第二对将 Wait 调到 Yield 前面，以减少固定顺序带来的偏差。两个种子在前期模拟中用过，只适合探索性验证。请保留所有失败记录，包括平台初始化失败。重复实验可直接用同一文件，单独登记新的实验 ID。
+只跑三次时优先 0、1、2。F01 与 F02 共用种子 253001，F03 与 F04 共用种子 253004，第二对调换顺序。F00、F01、F04 保留原文件名和内容。旧版 F02、F03 的 Wait 数据请单独保留，按完整文件名和实验 ID 区分。两个种子在前期模拟中用过，只适合探索性验证。请保留所有失败记录，包括平台初始化失败。重复实验可直接用同一文件，单独登记新的实验 ID。
 
 ## 可复制到 Dashboard 的英文说明
 
 **Title** 选用下列对应的一行。也可以直接复制 `experiment_register.csv` 的 title 和 description 两列。
 
 - F00 | Virtual fiber construction | Two-pass pilot
-- F01 | Virtual fiber construction | Sidestep | 253001
-- F02 | Virtual fiber construction | Wait only | 253001
-- F03 | Virtual fiber construction | Wait only | 253004
-- F04 | Virtual fiber construction | Sidestep | 253004
+- F01 | Virtual fiber construction | Full History | 253001
+- F02 | Virtual fiber construction | MaskOld | 253001
+- F03 | Virtual fiber construction | MaskOld | 253004
+- F04 | Virtual fiber construction | Full History | 253004
 
 **Description**
 
-Four mobile robots follow a planar grid and register a virtual fiber segment when tracking confirms arrival. Each route decision uses nearby completed traces and motion reservations. The paired experiments compare waiting with temporary lateral yielding under the same boundary and collision filter. A stalled trial ends with zero commands and retains its partial progress. We record pose, onboard sensors, commands, decisions and timing to compare execution with local simulation. No physical fiber or custom hardware is required.
+Four mobile robots follow a planar grid and record virtual fiber segments upon arrival. After a two-pass pilot, two matched pairs compare local material feedback over 12 passes per robot. Full History uses all nearby completed traces. MaskOld excludes traces deposited by other robots on passes earlier than the observing robot’s current pass. Both conditions retain the same edge loads, reservations, temporary yielding rule and collision filter. We log poses, sensor readings, commands, route decisions and timing for comparison with simulation. No physical fiber or custom hardware is required.
 
 ## 实验测什么
 
-所有机器人都使用完整历史的局部材料反馈 M。每趟包含 24 个斜向段，正式试验为每台 6 个往返。左右边界分开。Yield 允许机器人在受阻时临时侧移，再回到原节点。Wait 仍有路径预约、改选另一侧、等待和完工停车，只禁用侧移。两组都保留 Robotarium 边界避障。判断条件为实际位置到达目标节点 9 mm 以内。只有确认完成的网格段才写进虚拟材料场，侧移和停车不铺料。图形后端可用时会按机器人颜色显示已确认的线段。平台视频是否出现投影以回传为准。
+四台机器人各走 12 趟（6 个往返），每趟 24 段。两组都启用 Yield，受阻时可临时侧移，再回到原节点。每对只改变选路时可见的材料历史。
 
-实机版保留 A5 的 36 × 24 网格，横向间距约 56.72 mm，纵向间距从 65 调至 60 mm。底行 y = −0.60 m，顶行 y = 0.84 m，停车行 y = −0.85 m。增加边界屏障函数和轮速限制后，应用包内的同版模拟作为比较基准。种子固定任务扰动，实机起始偏差与调度时序可以不同。脚本通过统一进程读取四台机器人的位姿并安排互斥运动，局部信息限制作用于选路。此实验验证二维执行、等待与让行，未测试实体纤维、夹扣、脱模、PR、PJ 或三维密度。不能由这两对试验估计总体成功率。
+- **Full History** 使用同一轴向区间、距当前槽位不超过 4 格的所有已完成段。
+- **MaskOld** 在相同范围内，屏蔽其他机器人在观察者当前趟次之前的趟次铺下的段。例如，观察者走第 3 趟时仍可看到自己的第 1、2 趟，以及同伴已完成的第 3 趟或更后趟次的段。异步运行时按各机器人趟次编号判断。
+
+掩码只改变选路时的局部材料压力。两组都保留累计边负载、路径预约、避障和完整的材料记录。实际位置到达目标节点 9 mm 以内才写入虚拟材料场，侧移和停车不铺料。图形后端可用时会按机器人颜色显示全部已确认的线段。平台视频是否出现投影以回传为准。
+
+实机版保留 A5 的 36 × 24 网格，横向间距约 56.72 mm，纵向间距从 65 调至 60 mm。底行 y = −0.60 m，顶行 y = 0.84 m，停车行 y = −0.85 m。增加边界屏障函数和轮速限制后，应用包内的同版模拟作为比较基准。种子固定任务扰动，实机起始偏差与调度时序可以不同。脚本通过统一进程读取四台机器人的位姿并安排互斥运动，局部信息限制作用于选路。此实验验证两种材料反馈条件下的二维执行，未测试实体纤维、夹扣、脱模、PR、PJ 或三维密度。不能由这两对试验估计总体成功率。
 
 ## 回传与复核
 
@@ -42,11 +47,11 @@ Four mobile robots follow a planar grid and register a virtual fiber segment whe
 2. 将同一次回传的全部 .npy 和可用的 meta.json 解压到同一目录，如 `returns/F01_实验ID/`。重复试验另建目录。保留下载原件，不要覆盖 `simulation/`。
 3. 在解压后的包根目录用安装了 NumPy 的 Python 运行 `python review.py`，或打开 `Robotarium_A5.ipynb` 运行全部单元。没有实机数据时 Notebook 展示本地模拟。命令行程序不会自动将模拟当成回传。
 4. 先查看 `analysis/summary.csv` 的 status、audit、segments 和 target，再查看 `passes.csv`。每一行对应一份实验，`comparison_01.csv` 对应汇总表第一行。无法读取的目录会列在 `unreadable.csv`。缺少 JSON 时程序自动从 run_info.npy 读取。若只有部分日志，请保留这些文件及平台原始错误，勿拼接其他实验的数据。
-5. F00 重点核对四台各 48 段、末帧指令为零、传感器是否缺失、视频中的运动和停机原因。如发生 guard、invalid_pose、filter_failure、超时、异常延迟或未能返回完整数据，先查日志并核对平台验证信息，再判断是否继续。Wait 受阻后正常停机可能显示 blocked，保留其实际完成度。
+5. F00 重点核对四台各 48 段、末帧指令为零、传感器是否缺失、视频中的运动和停机原因。如发生 guard、invalid_pose、filter_failure、超时、异常延迟或未能返回完整数据，先查日志并核对平台验证信息，再判断是否继续。受阻后正常停机可能显示 blocked，保留其实际完成度。
 
 **判断结果。** complete 表示完成全部虚拟段。blocked 表示约 4 s 无可执行运动，no_progress 表示约 25 s 无新段。timeout 表示达到时限。checkpoint 仅为中途存档。audit 为 ok 只表示记录通过一致性检查，仍可能 blocked。缺少实机来源凭据时，直接运行的脚本将 source 标为 unverified。以 Dashboard ID、平台时间、log 和视频确认实机来源。本包的 simulation 目录均为本地模拟。
 
-**比较方式。** 同一对先比较完成度、各机器人完成趟数、等待请求数、侧移次数、最小间距与终点误差。只有完成时才把时长解释为完工耗时。参考 HW3 的同序号误差为 $E_{sim}(k)=\sum_{i=1}^{4}\|p_i^{run}(k)-p_i^{sim}(k)\|^2$，使用共同帧区间，按原列对应，不平移、旋转或重排。路线决策分叉后它也包括两条路线的差异，跟踪性能请另看端点误差。measured_path_m 累加原始位置增量，会包含定位抖动。
+**比较方式。** 核对 summary.csv 中的 observation、seed 与 sidestep。分析程序根据到达和预约顺序重算可见段数、材料压力、边负载与方向排序，发现异常会在 audit 中标记。每组请用同名本地模拟作为实机轨迹参照。同一对先比较完成度、各机器人完成趟数、等待请求数、侧移次数、最小间距与终点误差。只有完成时才把时长解释为完工耗时。参考 HW3 的同序号误差为 $E_{sim}(k)=\sum_{i=1}^{4}\|p_i^{run}(k)-p_i^{sim}(k)\|^2$，使用共同帧区间，按原列对应，不平移、旋转或重排。路线决策分叉后它也包括两条路线的差异，跟踪性能请另看端点误差。measured_path_m 累加原始位置增量，会包含定位抖动。
 
 ## 日志字典
 
@@ -75,6 +80,7 @@ Four mobile robots follow a planar grid and register a virtual fiber segment whe
 ```bash
 RPS="$HOME/Desktop/MAE6870/robotarium_python_simulator"
 PYTHONPATH="$RPS" "$RPS/.venv-rps/bin/python" simulate.py submit/F00_Pilot_253003.py --show
+PYTHONPATH="$RPS" "$RPS/.venv-rps/bin/python" simulate.py submit/F0[23]_MaskOld_*.py --show
 PYTHONPATH="$RPS" "$RPS/.venv-rps/bin/python" simulate.py submit/*.py
 "$RPS/.venv-rps/bin/python" review.py
 ```

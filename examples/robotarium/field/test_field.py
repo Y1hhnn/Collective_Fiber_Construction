@@ -92,9 +92,12 @@ class TestField(unittest.TestCase):
         self.assertEqual(len(self.rows), 5)
         for i in (1, 3):
             left, right = self.rows[i : i + 2]
-            for key in ("build", "seed", "passes", "segments"):
+            for key in ("seed", "passes", "segments", "sidestep"):
                 self.assertEqual(left[key], right[key])
-            self.assertNotEqual(left["sidestep"], right["sidestep"])
+            self.assertTrue(left["sidestep"])
+            self.assertEqual(
+                {left["observation"], right["observation"]}, {"FullHistory", "MaskOld"}
+            )
             self.assertEqual(left["segments"], 1152)
         for row in self.rows:
             text = (self.root / "submit" / row["script"]).read_text()
@@ -107,6 +110,30 @@ class TestField(unittest.TestCase):
             ):
                 self.assertNotIn(key, text)
 
+    def test_mask_filters_only_older_peer_traces(self):
+        for row in self.rows[2:4]:
+            spec = importlib.util.spec_from_file_location(
+                "field_mask", self.root / "submit" / row["script"]
+            )
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            self.assertTrue(mod.YIELD)
+            band = [(3.5, 1, 0)] * 4 + [(4.5, 0, 0), (4.5, 2, 1), (5.5, 3, 2), (15.5, 0, 0)]
+            self.assertEqual(mod.visible_traces(band, 0, 1, 4), [4.5, 4.5, 5.5])
+            poses = mod.start_poses().T.tolist()
+            poses[0][:2] = mod.xy(4, 24)
+            for load, direction in [(0, -1), (1, 1)]:
+                sheet = mod.ObservedSheet()
+                sheet.paths[0] = [4] * 25
+                sheet.done[23] = band.copy()
+                sheet.noise[4][0] = (1.0, 0.6)
+                sheet.heading[0] = 1
+                sheet.loads[mod.edge_for(4, 24, -1, -1)] = load
+                sheet.propose(0, 0, poses)
+                self.assertEqual(sheet.attempts[0][10], 3)
+                self.assertEqual(sheet.requests[0][-2:], (direction, 3))
+                self.assertEqual(sheet.done[23], band)
+
     def test_pilot_with_real_simulator(self):
         self.mod.run(False, False, "local_simulation")
         m, d = review.read(self.root)
@@ -114,6 +141,8 @@ class TestField(unittest.TestCase):
         self.assertEqual(m["recorded_segments"], 192)
         self.assertEqual(review.check(m, d), [])
         self.assertTrue((review.match(m, d, self.root) == 0).all())
+        d["attempts"][0, 10] += 1
+        self.assertIn("trace_mismatch", review.check(m, d))
         d["events"][0, 8] = 1.0
         self.assertIn("arrival_error", review.check(m, d))
         m["seed"] += 1

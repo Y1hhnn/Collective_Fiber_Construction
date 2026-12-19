@@ -1,1 +1,1 @@
-"""Exploratory comparison of anchored point-agent workspaces."""
+"""Four-robot material feedback, predictive routing and joining on a cylinder."""

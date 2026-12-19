@@ -1,0 +1,252 @@
+{
+  "version": "three-studies-v1",
+  "timing": "after development, before formal tests",
+  "sources": {
+    "protocol.json": "3ac5080d6dbc0a5145a83863ace802a799d1cef2f15e9f2fadb9a77da07436c6",
+    "frozen.json": "728e34beee8ab28b035adcd01dacf410190e20bfa8405a4c04c7ad3bd4d7d2f7",
+    "pilot.csv.gz": "348269de56861aebfbfb9bb47d1b96cd6ab39df619d01093e87e517086b0df18"
+  },
+  "sections": {
+    "IA": [
+      "self",
+      "peer"
+    ],
+    "IB": [
+      "routing",
+      "joining",
+      "interaction"
+    ],
+    "IIC": [
+      "join_none",
+      "join_random",
+      "join_fixed"
+    ],
+    "IID": [
+      "join_count"
+    ]
+  },
+  "mechanisms": {
+    "self": {
+      "A3": 1,
+      "B3": -1
+    },
+    "peer": {
+      "B3": 1,
+      "C3": -1
+    },
+    "physical": {
+      "C1": 1,
+      "C2": -1
+    },
+    "reactive": {
+      "C2": 1,
+      "C3": -1
+    },
+    "PR": {
+      "C3": 1,
+      "PR": -1
+    },
+    "PJ": {
+      "C3": 1,
+      "PJ": -1
+    },
+    "combined": {
+      "C3": 1,
+      "PR+PJ": -1
+    }
+  },
+  "families": {
+    "history": {
+      "self": {
+        "A3": 1,
+        "B3": -1
+      },
+      "peer": {
+        "B3": 1,
+        "C3": -1
+      },
+      "join_none": {
+        "C1": 1,
+        "C3": -1
+      },
+      "join_random": {
+        "C2": 1,
+        "C3": -1
+      },
+      "join_count": {
+        "C3K": 1,
+        "C3": -1
+      },
+      "join_fixed": {
+        "BestFixed": 1,
+        "C3": -1
+      },
+      "routing": {
+        "B3": 0.5,
+        "C3S": -0.5,
+        "B3F": 0.5,
+        "C3": -0.5
+      },
+      "joining": {
+        "B3": 0.5,
+        "B3F": -0.5,
+        "C3S": 0.5,
+        "C3": -0.5
+      },
+      "interaction": {
+        "B3F": 1,
+        "C3": -1,
+        "B3": -1,
+        "C3S": 1
+      }
+    },
+    "prediction": {
+      "PR": {
+        "C3": 1,
+        "PR": -1
+      },
+      "PJ": {
+        "C3": 1,
+        "PJ": -1
+      },
+      "combined": {
+        "C3": 1,
+        "PR+PJ": -1
+      },
+      "PR_random": {
+        "RandomIntervention": 1,
+        "PR": -1
+      },
+      "PJ_random": {
+        "RandomK": 1,
+        "PJ": -1
+      },
+      "PJ_fixed": {
+        "BestFixed": 1,
+        "PJ": -1
+      },
+      "synergy": {
+        "PR": 1,
+        "PJ": 1,
+        "C3": -1,
+        "PR+PJ": -1
+      }
+    },
+    "complexity": [
+      "self",
+      "peer",
+      "physical",
+      "reactive",
+      "PR",
+      "PJ",
+      "combined"
+    ],
+    "moderators": [
+      "helices-uniform",
+      "two-single",
+      "large-small"
+    ]
+  },
+  "IIB": "descriptive paired gains at each probability and changes from zero",
+  "probabilities": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "joining_pilot_max_sd": {
+    "physical": 0.005776708849643985,
+    "reactive": 0.00403217024986989
+  },
+  "blocks": {
+    "pilot": [
+      500000000,
+      500000031
+    ],
+    "calibration": [
+      500010000,
+      500010047
+    ],
+    "validation": [
+      500020000,
+      500020383
+    ],
+    "development": [
+      500030000,
+      500030095
+    ],
+    "training": [
+      500040000,
+      500041023
+    ],
+    "selection": [
+      500050000,
+      500050127
+    ],
+    "test": [
+      500060000,
+      500061519
+    ]
+  },
+  "offsets": [
+    0,
+    91301,
+    400000,
+    491301,
+    800000,
+    891301,
+    1200000,
+    1291301,
+    2300000,
+    12500000,
+    32000000,
+    33000000,
+    34000000,
+    47000000
+  ],
+  "power": [
+    {
+      "family": "validation",
+      "pilot_sd": 0.005893460065838043,
+      "planning_sd": 0.007072152079005651,
+      "effect": 0.003,
+      "comparisons": 3,
+      "required_n": 384,
+      "power": 0.9999999980372358
+    },
+    {
+      "family": "history",
+      "pilot_sd": 0.01401008526732041,
+      "planning_sd": 0.01681210232078449,
+      "effect": 0.002,
+      "comparisons": 9,
+      "required_n": 928,
+      "power": 0.8005281791405244
+    },
+    {
+      "family": "prediction_proxy",
+      "pilot_sd": 0.01401008526732041,
+      "planning_sd": 0.01681210232078449,
+      "effect": 0.002,
+      "comparisons": 7,
+      "required_n": 896,
+      "power": 0.8060982815050354
+    },
+    {
+      "family": "complexity_proxy",
+      "pilot_sd": 0.03328102019511016,
+      "planning_sd": 0.039937224234132186,
+      "effect": 0.004,
+      "comparisons": 21,
+      "required_n": 1520,
+      "power": 0.8053365707762411
+    }
+  ]
+}

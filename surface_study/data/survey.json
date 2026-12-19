@@ -1,0 +1,4629 @@
+{
+  "routing": {
+    "reservation": false,
+    "pressure_exponent": 2
+  },
+  "seeds": [
+    520000,
+    520095
+  ],
+  "offsets": [
+    2300000,
+    0,
+    91301,
+    400000,
+    491301,
+    800000,
+    891301,
+    1200000,
+    1291301
+  ],
+  "platforms": [
+    "fixed",
+    "mobile"
+  ],
+  "stats": [
+    "m",
+    "spread",
+    "profile_m",
+    "profile_s",
+    "amp1",
+    "amp2",
+    "crossings",
+    "joints"
+  ],
+  "probes": [
+    {
+      "route": "heading",
+      "pct": 0,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 5,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 15,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 25,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 35,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 45,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 60,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 80,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 100,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 0,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 5,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 15,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 25,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 35,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 45,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 60,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 80,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 100,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 0,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 5,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 15,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 25,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 35,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 45,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 60,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 80,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 100,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 0,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 5,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 15,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 25,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 35,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 45,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 60,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 80,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 100,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 0,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 5,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 15,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 25,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 35,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 45,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 60,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 80,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 100,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 0,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 5,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 10,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 15,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 20,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 25,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 30,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 35,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 40,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 45,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 50,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 60,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 70,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 80,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 90,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "toward",
+      "pct": 100,
+      "turns": 0,
+      "modulation": 0,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 25,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -25,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 25,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -25,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 25,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -25,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 25,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -25,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 1,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 1,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 1,
+      "modulation": -20,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 1,
+      "modulation": 20,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 1,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 1,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 1,
+      "modulation": -40,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 1,
+      "modulation": 40,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 25,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -25,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 1,
+      "modulation": -50,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 1,
+      "modulation": 50,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 1,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 1,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 1,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 1,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 25,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -25,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "heading",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 25,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -25,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "repel",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 25,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -25,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "low_inertia",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 25,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -25,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "away",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 2,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 10,
+      "turns": 2,
+      "modulation": 10,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 2,
+      "modulation": -20,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 20,
+      "turns": 2,
+      "modulation": 20,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 2,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 30,
+      "turns": 2,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 20,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -20,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 2,
+      "modulation": -40,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 40,
+      "turns": 2,
+      "modulation": 40,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 25,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -25,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 2,
+      "modulation": -50,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 50,
+      "turns": 2,
+      "modulation": 50,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 15,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -15,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 2,
+      "modulation": -30,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 70,
+      "turns": 2,
+      "modulation": 30,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 5,
+      "steering": 0.0
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -5,
+      "steering": -0.0
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": -0.15
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 2,
+      "modulation": -10,
+      "steering": 0.15
+    },
+    {
+      "route": "attract",
+      "pct": 90,
+      "turns": 2,
+      "modulation": 10,
+      "steering": -0.15
+    }
+  ]
+}

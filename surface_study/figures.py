@@ -1,5 +1,4 @@
 """Execute the versioned figure notebook in IPython, including on socket-free hosts."""
-import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,9 +34,3 @@ def render(section=None,source=None,output=None,save_notebook=False):
     if save_notebook:
         nbformat.validate(notebook)
         nbformat.write(notebook,NOTEBOOK)
-
-
-if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--save-notebook',action='store_true',help='Replace embedded cell outputs too')
-    render(save_notebook=parser.parse_args().save_notebook)

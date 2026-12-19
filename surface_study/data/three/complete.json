@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "training_seeds": 1024,
+    "selection_seeds": 128,
+    "test_seeds": 1520,
+    "conditions": 26,
+    "seed_cell_scores": 474240,
+    "label_counts": {
+      "PR": 12288,
+      "PJ": 49152
+    },
+    "test_labels": 91200,
+    "primary_families": [
+      9,
+      7,
+      21
+    ]
+  },
+  "published": {
+    "plan.json": "8bdf4607de5439cea76114008d889d468afaccd17eff7a9a252970fae43323fa",
+    "trained.json": "7e15f7b35b050b25e993d1075e3f95c8b72aafd23c1c914baaf9bda071c90c1f",
+    "models.json": "310792abe01cb32cd883d4718589146aee654401fd2a1ae9690834baf4811e23",
+    "evaluation.json": "b03f50e9599cd58612183ecc53898d2d5b1a0d3e954392fdd465ef1300e91e85",
+    "scores.csv.gz": "85de864e6f8f7aed6c68b3efc109a88b0f0a54ab9faf1983f5b34b398a177098",
+    "thresholds.csv": "495290837faccc575c0c9c1ffa3479fc7b9e520924b485822d9a4d6102720485",
+    "rates.csv": "a1b455a9b7b9291fbbdcf15e00453ba6eb2bd0141637b4b37fd1b11c4258ac01",
+    "cells.csv": "79cdd36612f7163a64970ed27661a15d1bd3490a2567520800af809be3b896e3",
+    "target_gains.csv": "a2d143a539d6c759975f07934ef379bd0ee8abce22858aa54937f73ab4a97fb1",
+    "performance.csv": "246ea2fe8cffa08f7db7292d29a7a853afae11e0f518985dc386a7f0aa8a694b",
+    "stability.csv": "461b7770f48f2b9f8a4f172f81356b9ce53450e9f87949c6dde90378fb0026df",
+    "prediction.csv": "226747a7c17d83734007741db052d5afd5fffb43e477b7e219e5e6a7cecfd60e",
+    "history.csv": "f993e9eddddc1b37650e9d4546a3aa9a94abe4031a7e1be905438e46da157f75",
+    "complexity.csv": "b60ac4defa93d0b5e0bdb27be8c2ec06e660d2ffaf1baff3907f14bae09d7101",
+    "cross_study.csv": "6bbc50c4f0d1b8db86f786bde63b54e798d185f9c9a425cafebe7d30923e95e0",
+    "auxiliary.csv": "c1254f6da98ee9a1b6673c4fe977a7387714a6ddabd584bc25467f7d0fb530e0",
+    "quality.csv": "743f96ae3fe99ca35cf7251bae6a39994181e22b56005b3ea26eafc90e5f3d4f",
+    "actions.csv": "716e8691375e713ca0412cd2f860a9bdd57d5472379a2f23257f20d969ea020e",
+    "probability.csv": "7f64c76c3b7ee089731fc472f8bc04e7cf00c02001a9b367ed63d5704b5aa579",
+    "radial.csv": "58b4e5c0851af201abadf022cb54776f4489f93e1d285724da12b103347ce308",
+    "sensitivity.csv": "61cd3ca8a7418cd22a23a69a2f6f6239b9fcd790154c04ae28fc20236ed6048f",
+    "swaps.csv": "fd1528f0a33d3bb6f6e944e1e07145d8f540a079bf2942d34205144962cc7741",
+    "response.csv": "e86e155c16bb2fa10a5d53afade83e0595d2026bc50a9ba8288156e0824cd86a",
+    "history_probability.csv": "629f49b31fb81f85a500b9f35586c6b2430c4c1823912fb28c12936dfdaaca6c",
+    "probability_radius.csv": "413cdf3f7b76b54e2fbb1f2ec75da76ef6bae8f26f907d3f05b78f7824b08654",
+    "radial_summary.csv": "385026d6c07a90f28b2d60ec9e070300860e4711b5c0ebb75cdd2a52d751f9e5",
+    "spacing.csv": "5b5c72a3e798cbf8210680ba430bd96d70439f1e8946aca30b553925bc363894",
+    "joining.csv": "e9745b3e1a47b7e6e789db0374f84c17f345de19aa3f2c3e7b7b0b8f7b763e22"
+  },
+  "raw": {
+    "response_replay.csv": "82f9895ba2f57355cd9947eb3f68dd6e2c1843fdc92a1bf574611e09988bbf29",
+    "labels.jsonl": "9d850bc5e151e6a824926cdd23b36d6bc4bdf9d856b8db4b334258b6106a7a43",
+    "selection.csv": "c4e87ededd7eea2e1034591b949fb0fbb27f84ff697b7be8984b3da41f03839b",
+    "selection_counts.csv": "0e80f748b6316b7a35e474cb8108e513bae40bde22424997b092ae0578dd94a8",
+    "material.csv": "03df4c02ed568900830b276b26cdb820cc8f846853fa4c7363bac292e0a6d0b5",
+    "sweep.csv": "b04adedcf5e4a2cf602b19bfbb66d25d5de5eb092164bda6a54ba8bbdc5dfde3",
+    "profiles.csv": "8b0f7484f4c30a5507b585d08501704931f000a5f2b900da48872ac27df3a25f",
+    "history_prefix.csv": "1531d8ef19eec4024d5772861b9116a7f96af2058a021a88b01dcb762442726d",
+    "draws.csv": "0e8301e40de08508f96c16360309d04f8b3e39594953483df1e5cf259b21eb7b",
+    "predictive.csv": "5505555f4a5d993e6b6a373d6059dac99e7d3154e42433aa219e70bcc67d2d60",
+    "interventions.csv": "419051cc37103ec68e350ab8bdaced62a85dcaa6c8854a4f7ffa32be4880d5f6",
+    "predictive_draws.csv": "004ee58d3783a5f2e994d8c62f051f19d47c00867401c8822b95ceea58c84b09",
+    "diagnostics.csv": "ea893cf08507f8ce47a207ac2567de29ac9525506c2c4d94e46c2bd611d48f97"
+  }
+}

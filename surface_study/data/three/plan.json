@@ -1,0 +1,260 @@
+{
+  "version": "three-studies-v1",
+  "mechanisms": {
+    "self": {
+      "A3": 1,
+      "B3": -1
+    },
+    "peer": {
+      "B3": 1,
+      "C3": -1
+    },
+    "physical": {
+      "C1": 1,
+      "C2": -1
+    },
+    "reactive": {
+      "C2": 1,
+      "C3": -1
+    },
+    "PR": {
+      "C3": 1,
+      "PR": -1
+    },
+    "PJ": {
+      "C3": 1,
+      "PJ": -1
+    },
+    "combined": {
+      "C3": 1,
+      "PR+PJ": -1
+    }
+  },
+  "blocks": {
+    "pilot": [
+      500000000,
+      500000031
+    ],
+    "calibration": [
+      500010000,
+      500010047
+    ],
+    "validation": [
+      500020000,
+      500020383
+    ],
+    "development": [
+      500030000,
+      500030095
+    ],
+    "training": [
+      500040000,
+      500041023
+    ],
+    "selection": [
+      500050000,
+      500050127
+    ],
+    "test": [
+      500060000,
+      500061519
+    ]
+  },
+  "families": {
+    "history": {
+      "self": {
+        "A3": 1,
+        "B3": -1
+      },
+      "peer": {
+        "B3": 1,
+        "C3": -1
+      },
+      "join_none": {
+        "C1": 1,
+        "C3": -1
+      },
+      "join_random": {
+        "C2": 1,
+        "C3": -1
+      },
+      "join_count": {
+        "C3K": 1,
+        "C3": -1
+      },
+      "join_fixed": {
+        "BestFixed": 1,
+        "C3": -1
+      },
+      "routing": {
+        "B3": 0.5,
+        "C3S": -0.5,
+        "B3F": 0.5,
+        "C3": -0.5
+      },
+      "joining": {
+        "B3": 0.5,
+        "B3F": -0.5,
+        "C3S": 0.5,
+        "C3": -0.5
+      },
+      "interaction": {
+        "B3F": 1,
+        "C3": -1,
+        "B3": -1,
+        "C3S": 1
+      }
+    },
+    "prediction": {
+      "PR": {
+        "C3": 1,
+        "PR": -1
+      },
+      "PJ": {
+        "C3": 1,
+        "PJ": -1
+      },
+      "combined": {
+        "C3": 1,
+        "PR+PJ": -1
+      },
+      "PR_random": {
+        "RandomIntervention": 1,
+        "PR": -1
+      },
+      "PJ_random": {
+        "RandomK": 1,
+        "PJ": -1
+      },
+      "PJ_fixed": {
+        "BestFixed": 1,
+        "PJ": -1
+      },
+      "synergy": {
+        "PR": 1,
+        "PJ": 1,
+        "C3": -1,
+        "PR+PJ": -1
+      }
+    },
+    "complexity": [
+      "self",
+      "peer",
+      "physical",
+      "reactive",
+      "PR",
+      "PJ",
+      "combined"
+    ],
+    "moderators": [
+      "helices-uniform",
+      "two-single",
+      "large-small"
+    ]
+  },
+  "baseline": "C3",
+  "policy": "R17J06",
+  "weights": {
+    "gamma_r": 0.6,
+    "beta_r": 0.025,
+    "b_r": 0.09,
+    "gradient_r": -0.035,
+    "error_r": 0.025,
+    "drift_r": 0.01,
+    "b_j": 0.05,
+    "beta_j": 0.35,
+    "gradient_j": -0.1,
+    "error_j": 0.1,
+    "gamma_j": 1.0
+  },
+  "best_fixed": {
+    "fixed": 90,
+    "mobile": 20
+  },
+  "features": {
+    "PR": [
+      "offset",
+      "home",
+      "heading",
+      "turn",
+      "edge",
+      "balance",
+      "side",
+      "local",
+      "gradient",
+      "level_turn",
+      "level_offset",
+      "level_balance",
+      "level_edge",
+      "step_offset",
+      "step_turn",
+      "step_heading",
+      "step_balance",
+      "lap_offset",
+      "lap_balance",
+      "end_offset",
+      "end_balance",
+      "count_offset",
+      "count_heading",
+      "offset_abs_offset",
+      "edge_abs_offset",
+      "gradient_step",
+      "gradient_count",
+      "heading_abs_offset",
+      "balance_abs_offset",
+      "turn_abs_home",
+      "pressure_lr",
+      "error_abs_lr",
+      "gradient_mean",
+      "heading_error"
+    ],
+    "PJ": [
+      "density",
+      "demand",
+      "score",
+      "step",
+      "lap",
+      "distance",
+      "end",
+      "density_sq",
+      "abs_demand",
+      "demand_density",
+      "demand_distance",
+      "demand_end",
+      "density_distance",
+      "density_lap",
+      "density_end",
+      "distance_sq",
+      "end_distance",
+      "step_distance",
+      "step_density",
+      "error",
+      "gradient_abs"
+    ]
+  },
+  "penalty": 0.1,
+  "samples": {
+    "PR": 1,
+    "PJ": 4
+  },
+  "quantiles": [
+    0.5,
+    0.9,
+    0.98,
+    0.995,
+    0.999
+  ],
+  "implementation": {
+    "training": "1d8bafccb8a110bf3bf550b18727ffe46f068786cf76e4f376d14d4a718b28cc",
+    "prediction": "f7b090285611ce0a09e300721cb6f9e24bc02b5364bd35fb09d6cddb50ce80ab"
+  },
+  "threshold": "smallest selection SW among active training cutoffs, tie by lower quantile",
+  "random_route": "selection changes per platform, four-pass stage and default direction",
+  "sign_epsilon": 1e-12,
+  "inputs": {
+    "protocol.json": "3ac5080d6dbc0a5145a83863ace802a799d1cef2f15e9f2fadb9a77da07436c6",
+    "formal_plan.json": "8bfc932bdee9c5d76ffda134dd28f5652f6b537d2ee589575ae60069694edf2d",
+    "frozen.json": "728e34beee8ab28b035adcd01dacf410190e20bfa8405a4c04c7ad3bd4d7d2f7",
+    "complete.json": "c097232abe7475136e12bfeadd251e7f8034bf8475a8a36a251e916952bfccca"
+  }
+}

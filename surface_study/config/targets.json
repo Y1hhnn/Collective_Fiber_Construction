@@ -1,0 +1,55 @@
+{
+  "model": "conditional-beta-cylinder",
+  "robots": 4,
+  "passes": 12,
+  "slots": 36,
+  "steps": 24,
+  "platforms": [
+    "fixed",
+    "mobile"
+  ],
+  "targets": {
+    "T1": {
+      "mean_radius": 0.6,
+      "radial_spread": 0.16,
+      "amplitude": 0.0,
+      "pattern": "uniform",
+      "phase": 0.0
+    },
+    "T2": {
+      "mean_radius": 0.6,
+      "radial_spread": 0.16,
+      "amplitude": 0.04,
+      "pattern": "single_helix",
+      "phase": 0.0
+    },
+    "T3": {
+      "mean_radius": 0.6,
+      "radial_spread": 0.16,
+      "amplitude": 0.04,
+      "pattern": "two_turn_helix",
+      "phase": 0.0
+    },
+    "T4": {
+      "mean_radius": 0.75,
+      "radial_spread": 0.16,
+      "amplitude": 0.0,
+      "pattern": "uniform",
+      "phase": 0.0
+    },
+    "T5": {
+      "mean_radius": 0.75,
+      "radial_spread": 0.16,
+      "amplitude": 0.04,
+      "pattern": "single_helix",
+      "phase": 0.0
+    },
+    "T6": {
+      "mean_radius": 0.75,
+      "radial_spread": 0.16,
+      "amplitude": 0.04,
+      "pattern": "two_turn_helix",
+      "phase": 0.0
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "targets": 6,
+  "survey_seeds": 96,
+  "check_seeds": 96,
+  "survey_builds": 125952,
+  "check_cells": 12,
+  "check_builds": 11136,
+  "metric": {
+    "heights": 24,
+    "directions": 16,
+    "angles": 48,
+    "quantiles": 16
+  },
+  "files": {
+    "targets.json": "39d7a440309d880b4d1c0129da327f71bdfea2781cfacd37a63f34d9e6642afc",
+    "selection.json": "b368cc7a8707a7e4e41175820a0e2ef43509fa4ee2293584ab7933d91e6f75c6",
+    "survey.json": "fa4ee456c2b998c3f1a0165f4d9faf88538b6c34b4fc8c0d8075ee9623080f2f",
+    "probes.csv": "bd44a681424c40058b4e2be2f4e92c6ed64fa41af460cca4267cce5bd2506abc",
+    "candidates.csv": "05e09e905b34ced9eb6471b4974608028aa06bc48e01ff55082830258bbfb043",
+    "verification.csv": "6c1d135e95538a124a7608efbda2d61cf2fde4c6cc8f2c5d1092618f4002e573",
+    "profiles.csv": "1a3a0670750a526f05a97a683be02db4bbc744857c0b113e1ea26d4a6073c97d",
+    "swaps.csv": "06cc5b7ccd93ce6c71cc21d423f72fdb639688841ccb3148de398dd578ba3402",
+    "amplitudes.csv": "786f58825a916e5c237a13836cbb0df7319c7f5fba34eb12b308cae376601531",
+    "convergence.csv": "b6c176f675de2e28a1238b66da04b105f2249894a3fa714260dfd8d1ffb340a6",
+    "distances.csv": "6c8b7ae7bd291df8cefb8f3fe854ae95c74a75931058eca6985d07d139c5bcde"
+  },
+  "raw": {
+    "survey.npz": "ac5360be766ca7408b2ef62cda0c95e28237c9e3aeed7bbf6666bcfd18856637",
+    "raw_verification.csv": "63115672c49b9829bb082d57f3739047ec1c3fc7e4ef55fa16e22aace9dd383f",
+    "raw_swaps.csv": "cfe563f0b2320072a869e0d4c8b3dfdbe176e7af111760529c7770a8a1a310fe",
+    "raw_profiles.csv": "d50d90b7cd7dba30623597b5e695260716844eccfb7bd5b50b7486a793e1ad26",
+    "raw_amplitudes.csv": "ba6fb8846291c5a50356b99cc2009f2e3728d4b9a254d04b80b7aeabfa098847"
+  }
+}

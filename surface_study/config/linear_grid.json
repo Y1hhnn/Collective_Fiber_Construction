@@ -1,0 +1,250 @@
+{
+  "rr": {
+    "R00": {
+      "pressure": 0.75,
+      "demand": 0.042,
+      "inertia": 0.1,
+      "slope": 0.035,
+      "error": 0.01,
+      "drift": 0.0
+    },
+    "R01": {
+      "pressure": 0.75,
+      "demand": 0.022,
+      "inertia": 0.1,
+      "slope": 0.035,
+      "error": 0.01,
+      "drift": 0.0
+    },
+    "R02": {
+      "pressure": 0.5,
+      "demand": 0.025,
+      "inertia": 0.1,
+      "slope": 0.055,
+      "error": 0.015,
+      "drift": 0.0
+    },
+    "R03": {
+      "pressure": 0.6,
+      "demand": 0.025,
+      "inertia": 0.08,
+      "slope": 0.06,
+      "error": 0.02,
+      "drift": 0.02
+    },
+    "R04": {
+      "pressure": 0.6,
+      "demand": 0.02,
+      "inertia": 0.1,
+      "slope": -0.035,
+      "error": 0.015,
+      "drift": 0.01
+    },
+    "R05": {
+      "pressure": 0.75,
+      "demand": 0.035,
+      "inertia": 0.09,
+      "slope": 0.025,
+      "error": 0.03,
+      "drift": 0.0
+    },
+    "R06": {
+      "pressure": 0.7,
+      "demand": 0.02,
+      "inertia": 0.1,
+      "slope": -0.035,
+      "error": 0.015,
+      "drift": 0.01
+    },
+    "R07": {
+      "pressure": 0.8,
+      "demand": 0.02,
+      "inertia": 0.1,
+      "slope": -0.035,
+      "error": 0.015,
+      "drift": 0.01
+    },
+    "R08": {
+      "pressure": 0.75,
+      "demand": 0.022,
+      "inertia": 0.1,
+      "slope": -0.035,
+      "error": 0.018,
+      "drift": 0.014
+    },
+    "R09": {
+      "pressure": 0.75,
+      "demand": 0.02,
+      "inertia": 0.09,
+      "slope": -0.045,
+      "error": 0.02,
+      "drift": 0.012
+    },
+    "R10": {
+      "pressure": 0.7,
+      "demand": 0.02,
+      "inertia": 0.085,
+      "slope": -0.025,
+      "error": 0.015,
+      "drift": 0.012
+    },
+    "R11": {
+      "pressure": 0.65,
+      "demand": 0.02,
+      "inertia": 0.08,
+      "slope": -0.045,
+      "error": 0.015,
+      "drift": 0.008
+    },
+    "R12": {
+      "pressure": 0.65,
+      "demand": 0.028,
+      "inertia": 0.1,
+      "slope": -0.045,
+      "error": 0.018,
+      "drift": 0.012
+    },
+    "R13": {
+      "pressure": 0.75,
+      "demand": 0.03,
+      "inertia": 0.1,
+      "slope": -0.055,
+      "error": 0.025,
+      "drift": 0.006
+    },
+    "R14": {
+      "pressure": 0.8,
+      "demand": 0.018,
+      "inertia": 0.095,
+      "slope": -0.025,
+      "error": 0.022,
+      "drift": 0.015
+    },
+    "R15": {
+      "pressure": 0.65,
+      "demand": 0.015,
+      "inertia": 0.075,
+      "slope": -0.03,
+      "error": 0.016,
+      "drift": 0.012
+    },
+    "R16": {
+      "pressure": 0.7,
+      "demand": 0.025,
+      "inertia": 0.095,
+      "slope": -0.02,
+      "error": 0.016,
+      "drift": 0.014
+    },
+    "R17": {
+      "pressure": 0.6,
+      "demand": 0.025,
+      "inertia": 0.09,
+      "slope": -0.035,
+      "error": 0.025,
+      "drift": 0.01
+    },
+    "R18": {
+      "pressure": 0.75,
+      "demand": 0.028,
+      "inertia": 0.105,
+      "slope": -0.035,
+      "error": 0.012,
+      "drift": 0.016
+    },
+    "R19": {
+      "pressure": 0.75,
+      "demand": 0.022,
+      "inertia": 0.1,
+      "slope": 0.035,
+      "error": 0.024,
+      "drift": 0.01
+    }
+  },
+  "rj": {
+    "J00": {
+      "bias": 0.1,
+      "demand": 0.26,
+      "slope": 0.0,
+      "error": 0.1,
+      "density": 1.0
+    },
+    "J01": {
+      "bias": 0.1,
+      "demand": 0.26,
+      "slope": -0.15,
+      "error": 0.1,
+      "density": 1.0
+    },
+    "J02": {
+      "bias": 0.1,
+      "demand": 0.26,
+      "slope": 0.15,
+      "error": 0.1,
+      "density": 1.0
+    },
+    "J03": {
+      "bias": 0.15,
+      "demand": 0.18,
+      "slope": 0.0,
+      "error": 0.085,
+      "density": 1.0
+    },
+    "J04": {
+      "bias": 0.15,
+      "demand": 0.18,
+      "slope": -0.2,
+      "error": 0.085,
+      "density": 1.0
+    },
+    "J05": {
+      "bias": 0.18,
+      "demand": 0.28,
+      "slope": -0.15,
+      "error": 0.12,
+      "density": 1.0
+    },
+    "J06": {
+      "bias": 0.05,
+      "demand": 0.35,
+      "slope": -0.1,
+      "error": 0.1,
+      "density": 1.0
+    },
+    "J07": {
+      "bias": 0.1,
+      "demand": 0.18,
+      "slope": 0.0,
+      "error": 0.06,
+      "density": 1.0
+    },
+    "J08": {
+      "bias": 0.16,
+      "demand": 0.12,
+      "slope": -0.05,
+      "error": 0.09,
+      "density": 1.0
+    },
+    "J09": {
+      "bias": 0.06,
+      "demand": 0.22,
+      "slope": 0.05,
+      "error": 0.075,
+      "density": 1.0
+    },
+    "J10": {
+      "bias": 0.1,
+      "demand": 0.22,
+      "slope": -0.1,
+      "error": 0.07,
+      "density": 1.0
+    },
+    "J11": {
+      "bias": 0.16,
+      "demand": 0.2,
+      "slope": -0.12,
+      "error": 0.06,
+      "density": 1.0
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "version": "linear-nine-v1",
+  "name": "C3",
+  "policy": "R17J06",
+  "weights": {
+    "gamma_r": 0.6,
+    "beta_r": 0.025,
+    "b_r": 0.09,
+    "gradient_r": -0.035,
+    "error_r": 0.025,
+    "drift_r": 0.01,
+    "b_j": 0.05,
+    "beta_j": 0.35,
+    "gradient_j": -0.1,
+    "error_j": 0.1,
+    "gamma_j": 1.0
+  },
+  "best_fixed": {
+    "fixed": 90,
+    "mobile": 20
+  },
+  "targets": "39d7a440309d880b4d1c0129da327f71bdfea2781cfacd37a63f34d9e6642afc",
+  "objective": "nine",
+  "validated": {
+    "fixed": true,
+    "mobile": true
+  },
+  "files": {
+    "protocol.json": "3ac5080d6dbc0a5145a83863ace802a799d1cef2f15e9f2fadb9a77da07436c6",
+    "selected.json": "1948cc8bb3745e6e701541da9861c22b715777c989d3576e1bf86b800ab28839",
+    "validation_grid.csv": "63a931d92f0db3960510c689b733604e25b02fe988cb9cacfae8465c8fd7e438",
+    "validation_checks.csv": "88c7274fae4433f4478e711ced914f8199abd9a3108b8a38814607cab1dc65c8"
+  }
+}
